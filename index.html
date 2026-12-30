@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Myself task</title>
+<meta name="theme-color" content="#4B1528">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Myself task">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}</style>
+
+<style>
+:root{--c:#4B1528;--bg:#f6f5f3;--card:#fff;--line:#e7e4df;--mut:#77736c;--txt:#1f1d1a;--red:#b3261e;--green:#2e7d32;--amber:#b26a00;--r:10px}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--bg)}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.top h1{font-size:16px;margin:0;font-weight:700}
+.top .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12px;white-space:nowrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px}
+.btn.p{background:var(--c);border-color:var(--c);color:#fff}
+.btn.d{color:var(--red);border-color:#e9c9c6}
+.btn.s{padding:4px 9px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:default}
+.layout{display:flex;min-height:calc(100vh - 53px)}
+nav{width:210px;flex:none;padding:10px 8px;border-right:1px solid var(--line);background:#fbfaf8;position:sticky;top:53px;height:calc(100vh - 53px);overflow:auto}
+nav .grp{font-size:11px;color:var(--mut);margin:14px 10px 4px;text-transform:uppercase;letter-spacing:.04em}
+nav a{display:flex;justify-content:space-between;padding:7px 10px;border-radius:8px;color:inherit;text-decoration:none;cursor:pointer}
+nav a:hover{background:#efece8}
+nav a.on{background:var(--c);color:#fff}
+nav a .n{font-size:12px;opacity:.75}
+main{flex:1;min-width:0;padding:20px 26px 60px}
+.date{color:var(--mut);font-size:13px}
+h2{font-size:24px;margin:2px 0 14px}
+.search{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:var(--r);background:#fff;margin-bottom:10px}
+.scopes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.scopes button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:13px}
+.scopes button.on{background:var(--c);color:#fff;border-color:var(--c)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.list{display:flex;flex-direction:column;gap:8px}
+.task{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.task:hover{border-color:#cfc9c1}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid #b9b3aa;flex:none;margin-top:2px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff}
+.dot.done{background:var(--green);border-color:var(--green)}
+.t-name{font-weight:600}
+.t-name.done{text-decoration:line-through;color:var(--mut)}
+.card.task.closed,.mini.closed{opacity:.6;filter:grayscale(1);background:#efede9;color:#8f8a83;transition:opacity .15s}
+.card.task.closed:hover,.mini.closed:hover{opacity:.9}
+.card.task.closed .chip{background:#f4f3f1;color:#8f8a83;border-color:#e2dfda}
+tr.closed td{opacity:.6;filter:grayscale(1);background:#f4f3f1;color:#8f8a83}
+tr.closed:hover td{opacity:.9}
+tr.closed a{color:#8f8a83}
+.t-sub{font-size:12px;color:var(--mut);margin:1px 0 6px}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip.red{color:var(--red);border-color:#efc8c4;background:#fdf3f2}
+.chip.amb{color:var(--amber);border-color:#f0dcb8;background:#fff8ec}
+.chip.grn{color:var(--green);border-color:#cfe5d0;background:#f3faf3}
+.empty{color:var(--mut);padding:20px;text-align:center}
+.add{color:var(--c);background:none;border:0;padding:10px 0;font-weight:600}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.stat b{display:block;font-size:26px}
+.stat span{color:var(--mut);font-size:12px}
+.bar{height:8px;border-radius:4px;background:#eee;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c)}
+.kan{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:10px;overflow:auto}
+.col{background:#efece8;border-radius:var(--r);padding:8px;min-height:200px}
+.col h4{margin:2px 4px 8px;font-size:13px;display:flex;justify-content:space-between}
+.col.over{outline:2px dashed var(--c)}
+.mini{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:6px;cursor:grab;font-size:13px}
+.mini .s{font-size:11px;color:var(--mut)}
+.eis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.eis .col{min-height:220px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);border-left:1px solid var(--line);border-top:1px solid var(--line);background:#fff}
+.cal div.h{padding:6px;font-size:12px;color:var(--mut);border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.cal .d{min-height:96px;padding:4px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;cursor:pointer;overflow:hidden}
+.cal .d.o{background:#faf9f7;color:#aaa}
+.cal .d.t .num{background:var(--c);color:#fff;border-radius:50%;padding:0 6px}
+.ev{display:block;margin-top:2px;padding:1px 5px;border-radius:4px;color:#fff;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.done{opacity:.6;text-decoration:line-through;color:#6f6a63 !important;background:#cfcbc5 !important}
+.navrow{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.hours{background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.hr{display:flex;border-bottom:1px solid var(--line);min-height:38px}
+.hr .l{width:56px;flex:none;color:var(--mut);font-size:12px;padding:4px 8px;border-right:1px solid var(--line)}
+.hr .c{flex:1;padding:3px;display:flex;flex-wrap:wrap;gap:4px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(130px,1fr));gap:8px;overflow:auto}
+.tl{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:auto}
+.tl table{border-collapse:collapse;min-width:900px;width:100%}
+.tl td,.tl th{border-bottom:1px solid var(--line);font-size:11px;padding:0;height:30px}
+.tl th{font-weight:500;color:var(--mut);width:28px;text-align:center}
+.tl th.n,.tl td.n{width:200px;text-align:left;padding:0 8px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.tl td.on{background:var(--c)}
+.tl td.on.done{background:#cfcbc5 !important;opacity:.7}
+.tl td.on.nocat{background:#dbe7fb !important;border-top:2px dashed #3b78d8;border-bottom:2px dashed #3b78d8}
+.ev.nocat{background:#dbe7fb !important;color:#1f4f9e !important;border:1px dashed #3b78d8}
+.tl tr.closed td.n,.tl tr.closed td.n a{color:#9a958e;text-decoration:line-through}
+.tl .today{background:#fff4e5}
+table.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;font-size:13px;vertical-align:top}
+.tbl th{font-size:12px;color:var(--mut);font-weight:600;background:#faf9f7}
+.tbl tr:hover td{background:#fcfbf9}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.filters select,.filters input{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.bulk{display:flex;gap:8px;align-items:center;padding:8px 10px;background:#fff7f0;border:1px solid #f0dcb8;border-radius:8px;margin-bottom:10px;flex-wrap:wrap}
+.mask{position:fixed;inset:0;background:rgba(20,18,15,.45);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:30px 12px;overflow:auto}
+#syncBtn.syncing{animation:spin .9s linear infinite;color:var(--c)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.modal{background:#fff;border-radius:14px;width:min(640px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.modal .hd b{font-size:16px}
+.modal .bd{padding:14px 18px;max-height:calc(100vh - 190px);overflow:auto}
+.modal .ft{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.modal .ft .sp{flex:1}
+.f{margin-bottom:12px}
+.f label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
+.f input[type=text],.f input[type=date],.f input[type=time],.f input[type=number],.f input[type=url],.f input[type=email],.f select,.f textarea,.inp{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.sec{font-size:11px;letter-spacing:.05em;color:var(--mut);text-transform:uppercase;margin:16px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;padding:7px}
+.seg button.on{background:var(--c);color:#fff}
+.chk{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:5px 11px;margin-right:6px}
+.f label.chk{display:inline-flex;margin:0 6px 6px 0;font-size:13px;color:var(--txt)}
+.subs .it{display:flex;gap:8px;align-items:center;padding:4px 0}
+.subs .it input[type=text]{flex:1;border:0;border-bottom:1px dashed var(--line);padding:3px}
+.x{border:0;background:none;color:var(--mut);font-size:16px}
+.tabs{display:flex;gap:16px}
+.tabs .tl2{width:190px;flex:none;display:flex;flex-direction:column;gap:2px}
+.tabs .tl2 a{padding:8px 10px;border-radius:8px;cursor:pointer}
+.tabs .tl2 a.on{background:var(--c);color:#fff}
+.tabs .tc{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.mx{border-collapse:collapse;width:100%}
+.mx td,.mx th{padding:8px;border-bottom:1px solid var(--line);text-align:center;font-size:13px}
+.mx td:first-child,.mx th:first-child{text-align:left}
+.sw{position:relative;display:inline-block;width:38px;height:22px}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#d6d1ca;border-radius:22px;transition:.15s}
+.sw span:before{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;background:#fff;border-radius:50%;transition:.15s}
+.sw input:checked+span{background:var(--green)}
+.sw input:checked+span:before{transform:translateX(16px)}
+.note{font-size:12px;color:var(--mut)}
+.guide summary{cursor:pointer;list-style:revert}
+.guide .gbody{margin-top:8px;font-size:13px;line-height:1.55}
+.guide .gbody ol,.guide .gbody ul{padding-left:20px;margin:6px 0}
+.guide .gbody .mx td,.guide .gbody .mx th{text-align:left}
+.guide code{background:#f1efeb;padding:1px 5px;border-radius:4px;font-size:12px}
+.ok{color:var(--green)}.bad{color:var(--red)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:8px;z-index:99;display:none;max-width:90vw}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:100;flex-direction:column;gap:10px;color:var(--mut)}
+.spin{width:28px;height:28px;border:3px solid #ddd;border-top-color:var(--c);border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+pre.log{white-space:pre-wrap;font-size:11px;margin:0;color:var(--mut)}
+.menu-btn{display:none}
+@media(max-width:820px){
+ nav{position:fixed;left:0;top:53px;z-index:30;transform:translateX(-100%);transition:.2s;background:#fff;box-shadow:2px 0 12px rgba(0,0,0,.1)}
+ nav.open{transform:none}
+ .menu-btn{display:inline-block}
+ main{padding:14px}
+ .tabs{flex-direction:column}.tabs .tl2{width:auto;flex-direction:row;overflow:auto}
+ .row3{grid-template-columns:1fr 1fr}
+ .hide-m{display:none}
+}
+</style>
+</head>
+<body>
+<div id="load"><div class="spin"></div><div>Đang tải Myself task…</div></div>
+<div class="top">
+  <button class="btn s menu-btn" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+  <h1 id="appName">Myself task</h1>
+  <span class="chip hide-m" id="meChip"></span>
+  <span class="sp"></span>
+  <button class="btn s" id="syncBtn" onclick="reload(true)" title="Tải lại dữ liệu">⟳</button>
+  <button class="btn p" id="addBtn" onclick="openTask()">+ Task</button>
+</div>
+<div class="layout">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<div id="toast"></div>
+<div id="modalRoot"></div>
+
+<script>
+/* Bản web riêng: thay google.script.run bằng gọi API JSON (doPost) của Apps Script */
+window.MT_API = 'https://script.google.com/macros/s/AKfycby2jvBYpXGoqOyspfLKJcmSW3ftGBW4QyYMWEHCqdZ1BxaE-2GIm4790sOReJtVMzs/exec';
+(function () {
+  function runner(ok, no) {
+    return new Proxy({}, { get: function (_, fn) {
+      if (fn === 'withSuccessHandler') return function (f) { return runner(f, no); };
+      if (fn === 'withFailureHandler') return function (f) { return runner(ok, f); };
+      return function () {
+        var args = [].slice.call(arguments);
+        fetch(window.MT_API, { method: 'POST', redirect: 'follow', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: String(fn), args: args }) })
+          .then(function (r) { if (!r.ok) throw new Error('Máy chủ báo lỗi ' + r.status); return r.json(); })
+          .then(function (j) { if (j.ok) { if (ok) ok(j.result); } else if (no) no(new Error(j.error)); })
+          .catch(function (e) { if (no) no(new Error(navigator.onLine === false ? 'Mất kết nối mạng.' : 'Không kết nối được máy chủ (' + (e && e.message || e) + ').')); });
+      };
+    } });
+  }
+  window.google = { script: { run: runner(null, null) } };
+})();
+</script>
+<script>
+/* ======================= TRẠNG THÁI ======================= */
+var D = null; // dữ liệu từ server
+var S = { view: 'today', q: '', scope: 'all', month: null, day: null, weekStart: null, tlStart: null, sel: {}, fStatus: '', fCat: '', fPri: '', fOwner: '', fArch: false, setTab: 'notify' };
+
+var TOKEN = '';
+try { TOKEN = localStorage.getItem('mt_token') || ''; } catch (e) {}
+function saveToken(t) { TOKEN = t || ''; try { if (t) localStorage.setItem('mt_token', t); else localStorage.removeItem('mt_token'); } catch (e) {} }
+// mọi lệnh đi qua cổng api(token, tên lệnh, tham số) để máy chủ kiểm tra quyền
+function call(fn) {
+  var args = [].slice.call(arguments, 1);
+  return new Promise(function (ok, no) { google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) { no(e); }).api(TOKEN, fn, args); });
+}
+function callPublic(fn) {
+  var args = [].slice.call(arguments, 1);
+  return new Promise(function (ok, no) { google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) { no(e); })[fn].apply(null, args); });
+}
+function toast(m, ms) { var t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast._t); toast._t = setTimeout(function () { t.style.display = 'none'; }, ms || 2600); }
+function err(e) { toast('Lỗi: ' + (e && e.message || e), 6000); console.error(e); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function $(s, r) { return (r || document).querySelector(s); }
+function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+
+/* ======================= NGÀY ======================= */
+function ymd(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function pd(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function addD(s, n) { var d = pd(s); d.setDate(d.getDate() + n); return ymd(d); }
+function vn(s) { if (!s) return ''; var p = s.split('-'); return p[2] + '/' + p[1]; }
+function vnFull(s) { if (!s) return ''; var p = s.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+var WD = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+var WDs = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+function weekStartOf(s) { var d = pd(s), w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return ymd(d); }
+function today() { return D.today; }
+function startOf(t) { return t.due ? (t.durationDays > 1 ? addD(t.due, -(t.durationDays - 1)) : t.due) : ''; }
+
+/* ======================= TIỆN ÍCH TASK ======================= */
+function catOf(name) { return D.categories.filter(function (c) { return c.name === name; })[0]; }
+// Việc chưa có danh mục: xanh dương (khác hẳn màu xám của việc đã xong); thanh lịch/timeline tô nhạt + viền nét đứt
+var NOCAT = '#3b78d8';
+function catColor(name) { var c = catOf(name); return c ? c.color : NOCAT; }
+function noCat(t) { return !catOf(t.category); }
+function catType(name) { var c = catOf(name); return c ? c.type : ''; }
+function userName(e) { if (!e) return 'Chưa gán'; if (e === D.me.email) return 'Tôi · ' + (D.me.name || e); var u = D.users.filter(function (x) { return x.email === e; })[0]; return u ? (u.name || e) : e; }
+function isOpen(t) { return !t.archived && t.status !== 'Hoàn thành' && t.status !== 'Huỷ'; }
+function isOverdue(t) { return isOpen(t) && t.due && t.due < today(); }
+function covers(t, day) { return t.due && startOf(t) <= day && t.due >= day; }
+function live() { return D.tasks.filter(function (t) { return !t.archived; }); }
+function doneToday(t) { return isClosed(t) && t.completedAt ? toYmd(t.completedAt) === today() : (isClosed(t) && toYmd(t.updatedAt) === today()); }
+function isClosed(t) { return t.status === 'Hoàn thành' || t.status === 'Huỷ'; }
+// task đã xong/huỷ luôn xếp cuối, còn lại theo hạn → giờ → mã
+function sortT(a, b) { var c = (isClosed(a) ? 1 : 0) - (isClosed(b) ? 1 : 0); if (c) return c; return (a.due || '9999') < (b.due || '9999') ? -1 : (a.due || '9999') > (b.due || '9999') ? 1 : (a.time || '99') < (b.time || '99') ? -1 : (a.time || '99') > (b.time || '99') ? 1 : a.id < b.id ? -1 : 1; }
+function applyQS(list) {
+  var q = S.q.trim().toLowerCase();
+  return list.filter(function (t) {
+    if (q && (t.name + ' ' + t.category + ' ' + userName(t.owner) + ' ' + t.desc + ' ' + t.id).toLowerCase().indexOf(q) < 0) return false;
+    if (S.scope === 'personal' && catType(t.category) !== 'Cá nhân') return false;
+    if (S.scope === 'work' && catType(t.category) !== 'Công việc') return false;
+    if (S.scope === 'mine' && t.owner !== D.me.email) return false;
+    if (S.scope === 'others' && (!t.owner || t.owner === D.me.email)) return false;
+    if (S.scope === 'none' && t.owner) return false;
+    return true;
+  });
+}
+
+var VIEWS = [
+  { id: 'today', label: 'Hôm nay', icon: '◷', list: function () { var d = today(); return live().filter(function (t) { return (isOpen(t) && (covers(t, d) || isOverdue(t))) || (isClosed(t) && (covers(t, d) || (doneToday(t) && t.due && t.due < d))); }); } },
+  { id: 'upcoming', label: 'Sắp tới', icon: '▦', list: function () { var d = today(); return live().filter(function (t) { return t.due && startOf(t) > d && (isOpen(t) || isClosed(t)); }); } },
+  { id: 'recurring', label: 'Việc định kỳ', icon: '↻', list: function () { return live().filter(function (t) { return isOpen(t) && t.recurring !== 'Không lặp'; }); } },
+  { id: 'anytime', label: 'Bất cứ lúc nào', icon: '∞', list: function () { return live().filter(function (t) { return !t.due && (isOpen(t) || doneToday(t)); }); } },
+  { id: 'done', label: 'Hoàn thành', icon: '✓', list: function () { return live().filter(function (t) { return t.status === 'Hoàn thành'; }); } },
+  { id: 'backlog', label: 'Backlog (quá hạn)', icon: '⚑', list: function () { return live().filter(isOverdue); } }
+];
+var MGMT = [{ id: 'all', label: 'Tất cả task', icon: '☰' }, { id: 'team', label: 'Đội & nhắc việc', icon: '👥', mgr: true }];
+var LENS = [
+  { id: 'overview', label: 'Tổng quan', icon: '▤' }, { id: 'kanban', label: 'Kanban', icon: '▥' }, { id: 'eisen', label: 'Eisenhower', icon: '⊞' },
+  { id: 'calendar', label: 'Lịch', icon: '▦' }, { id: 'dayview', label: 'Lịch ngày', icon: '◷' }, { id: 'week', label: 'Tuần này', icon: '≡' }, { id: 'timeline', label: 'Timeline', icon: '⇶' }
+];
+var ME = [{ id: 'profile', label: 'Cá nhân', icon: '◉' }, { id: 'settings', label: 'Cài đặt', icon: '⚙' }];
+
+/* ======================= KHỞI ĐỘNG ======================= */
+/* Bộ nhớ đệm khởi động: hiện ngay dữ liệu lần trước, rồi cập nhật bản mới từ máy chủ */
+function cacheKey() { return 'mt_boot_' + (TOKEN ? TOKEN.slice(-12) : 'g'); }
+function cacheGet() { try { var r = localStorage.getItem(cacheKey()); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+function cachePut(d) { try { localStorage.setItem(cacheKey(), JSON.stringify(d)); } catch (e) {} }
+function cacheClear() { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('mt_boot_') === 0) localStorage.removeItem(k); }); } catch (e) {} }
+function syncBadge(on) { var b = $('#syncBtn'); if (b) { b.classList.toggle('syncing', !!on); b.title = on ? 'Đang cập nhật dữ liệu mới…' : 'Tải lại dữ liệu'; } }
+function applyBoot(d) {
+    D = d;
+    S.month = S.month || today().slice(0, 7);
+    S.day = S.day || today();
+    S.weekStart = S.weekStart || weekStartOf(today());
+    S.tlStart = S.tlStart || addD(weekStartOf(today()), -7);
+    document.documentElement.style.setProperty('--c', D.settings.theme_color || '#4B1528');
+    $('#meChip').innerHTML = esc(D.me.name || D.me.email) + ' <b>' + esc(D.me.role.toUpperCase()) + '</b>';
+    $('#addBtn').style.display = P().create ? '' : 'none';
+    $('#load').style.display = 'none';
+    render();
+}
+var BOOTED = false;
+function reload(force) {
+  if (!BOOTED) { BOOTED = true; var c = cacheGet(); if (c && c.me) { try { applyBoot(c); syncBadge(true); } catch (e) { D = null; } } }
+  return call('apiBootstrap', force === true).then(function (d) {
+    cachePut(d); syncBadge(false);
+    var m = document.querySelector('#modalRoot .modal');
+    if (D && m) { D = d; return; } // đang mở form: không vẽ lại để khỏi mất thao tác
+    applyBoot(d);
+  }).catch(function (e) {
+    syncBadge(false);
+    var msg = String(e && e.message || e);
+    if (/AUTH_REQUIRED/.test(msg)) { cacheClear(); saveToken(''); showLogin(); return; }
+    if (D) { toast('Không cập nhật được dữ liệu mới: ' + msg); return; }
+    $('#load').innerHTML = '<div style="max-width:420px;text-align:center"><b>Không mở được ứng dụng</b><br>' + esc(msg) + '</div>';
+  });
+}
+/* ======================= ĐĂNG NHẬP OTP ======================= */
+function showLogin(step, email) {
+  $('#load').style.display = 'flex';
+  $('#load').innerHTML = '<div class="card" style="width:min(380px,92vw);text-align:left;color:var(--txt)"><h2 style="font-size:20px;margin:0 0 6px">Đăng nhập Myself task</h2>' +
+    (step === 2 ? '<div class="note" style="margin-bottom:10px">Đã gửi mã tới <b>' + esc(email) + '</b> (nếu email có trong danh sách). Mã có hiệu lực 10 phút.</div>' +
+      '<input class="inp" id="lgCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Mã 6 số" style="font-size:20px;letter-spacing:4px;text-align:center" onkeydown="if(event.key===\'Enter\')verifyOtp(\'' + esc(email) + '\')">' +
+      '<button class="btn p" style="width:100%;margin-top:10px" id="lgBtn" onclick="verifyOtp(\'' + esc(email) + '\')">Đăng nhập</button><button class="btn" style="width:100%;margin-top:6px" onclick="showLogin()">Đổi email / gửi lại mã</button>'
+      : '<div class="note" style="margin-bottom:10px">Nhập email đã được thêm vào Myself task. Hệ thống sẽ gửi mã đăng nhập 6 số vào email đó.</div>' +
+      '<input class="inp" id="lgMail" type="email" placeholder="email@gmail.com" onkeydown="if(event.key===\'Enter\')reqOtp()"><button class="btn p" style="width:100%;margin-top:10px" id="lgBtn" onclick="reqOtp()">Gửi mã</button>') +
+    '<div id="lgErr" class="bad" style="margin-top:8px;font-size:13px"></div></div>';
+  setTimeout(function () { var i = $('#lgCode') || $('#lgMail'); if (i) i.focus(); }, 30);
+}
+function reqOtp() {
+  var m = $('#lgMail').value.trim(); if (!m) return;
+  $('#lgBtn').disabled = true;
+  callPublic('apiRequestOtp', m).then(function () { showLogin(2, m.toLowerCase()); }).catch(function (e) { $('#lgBtn').disabled = false; $('#lgErr').textContent = e.message || e; });
+}
+function verifyOtp(m) {
+  var c = $('#lgCode').value.trim(); if (!c) return;
+  $('#lgBtn').disabled = true;
+  callPublic('apiVerifyOtp', m, c).then(function (tok) { saveToken(tok); $('#load').innerHTML = '<div class="spin"></div><div>Đang tải…</div>'; reload(); })
+    .catch(function (e) { $('#lgBtn').disabled = false; $('#lgErr').textContent = e.message || e; });
+}
+function logout() {
+  if (!confirm('Đăng xuất khỏi Myself task trên trình duyệt này?')) return;
+  var t = TOKEN; cacheClear(); saveToken('');
+  callPublic('apiLogout', t).catch(function () {}).then(function () { location.reload(); });
+}
+/* ======================= QUYỀN (khớp với máy chủ) ======================= */
+function P() { return D.perms || {}; }
+function isMgr() { return D.me.role === 'Owner' || D.me.role === 'Manager'; }
+function canEdit(t) { return isMgr() || (D.me.role === 'Editor' && (t.owner === D.me.email || t.createdBy === D.me.email)); }
+function canStatus(t) { return canEdit(t) || (D.me.role === 'Member' && t.owner === D.me.email); }
+function go(v) { S.view = v; S.sel = {}; $('#nav').classList.remove('open'); render(); window.scrollTo(0, 0); }
+
+function renderNav() {
+  function item(v, n) { return '<a class="' + (S.view === v.id ? 'on' : '') + '" onclick="go(\'' + v.id + '\')"><span>' + v.icon + '&nbsp; ' + v.label + '</span>' + (n != null ? '<span class="n">' + n + '</span>' : '') + '</a>'; }
+  // số đếm chỉ tính việc còn mở (trừ trang Hoàn thành)
+  var h = VIEWS.map(function (v) { var l = applyQS(v.list()); return item(v, v.id === 'done' ? l.length : l.filter(function (t) { return !isClosed(t); }).length); }).join('');
+  h += '<div class="grp">Quản lý</div>' + MGMT.filter(function (v) { return !v.mgr || isMgr(); }).map(function (v) { return item(v, v.id === 'team' ? teamGroups('today').filter(function (g) { return g.overdue; }).length || null : null); }).join('');
+  h += '<div class="grp">Góc nhìn</div>' + LENS.map(function (v) { return item(v); }).join('');
+  h += '<div class="grp">Tài khoản</div>' + ME.filter(function () { return true; }).map(function (v) { return item(v); }).join('');
+  $('#nav').innerHTML = h;
+}
+function render() {
+  renderNav();
+  var m = $('#main'), v = S.view;
+  var lv = VIEWS.filter(function (x) { return x.id === v; })[0];
+  if (lv) m.innerHTML = viewList(lv);
+  else if (v === 'all') m.innerHTML = viewAll();
+  else if (v === 'overview') m.innerHTML = viewOverview();
+  else if (v === 'kanban') m.innerHTML = viewKanban();
+  else if (v === 'eisen') m.innerHTML = viewEisen();
+  else if (v === 'calendar') m.innerHTML = viewCalendar();
+  else if (v === 'dayview') m.innerHTML = viewDay();
+  else if (v === 'week') m.innerHTML = viewWeek();
+  else if (v === 'timeline') m.innerHTML = viewTimeline();
+  else if (v === 'team' && isMgr()) m.innerHTML = viewTeam();
+  else if (v === 'profile') m.innerHTML = viewProfile();
+  else if (v === 'settings') { m.innerHTML = viewSettings(); afterSettings(); }
+  bindDnD();
+  var si = $('#q'); if (si && S._focusQ) { si.focus(); si.setSelectionRange(si.value.length, si.value.length); S._focusQ = false; }
+}
+
+/* ======================= THANH TÌM KIẾM + PHẠM VI ======================= */
+function searchBar() {
+  var sc = [['all', 'Tất cả'], ['personal', '👤 Cá nhân'], ['work', '🏢 Công việc'], ['mine', 'Của tôi'], ['others', 'Người khác'], ['none', 'Chưa gán']];
+  return '<input id="q" class="search" placeholder="Tìm theo tên, danh mục, người làm, mô tả…" value="' + esc(S.q) + '" oninput="S.q=this.value;S._focusQ=true;render()">' +
+    '<div class="scopes">' + sc.map(function (s) { return '<button class="' + (S.scope === s[0] ? 'on' : '') + '" onclick="S.scope=\'' + s[0] + '\';render()">' + s[1] + '</button>'; }).join('') + '</div>';
+}
+function header(title) { var d = pd(today()); return '<div class="date">' + WD[d.getDay()] + ', ' + d.getDate() + ' tháng ' + (d.getMonth() + 1) + '</div><h2>' + title + '</h2>'; }
+
+/* ======================= THẺ TASK ======================= */
+var PRI_CLASS = { 'Khẩn cấp': 'red', 'Cao': 'amb', 'Trung bình': '', 'Thấp': 'grn' };
+function taskCard(t) {
+  var done = t.status === 'Hoàn thành', subs = t.subtasks || [], sd = subs.filter(function (s) { return s.done; }).length;
+  var when = t.due ? (t.durationDays > 1 ? vn(startOf(t)) + ' → ' + vn(t.due) : vn(t.due) + (t.time ? ' · ' + t.time : '')) : 'Bất cứ lúc nào';
+  return '<div class="card task' + (isClosed(t) ? ' closed' : '') + '" onclick="openTask(\'' + t.id + '\')">' +
+    '<div class="dot ' + (done ? 'done' : '') + '" title="' + (canStatus(t) ? 'Đánh dấu hoàn thành' : 'Bạn chỉ được xem task này') + '" style="' + (canStatus(t) ? '' : 'opacity:.4;cursor:not-allowed') + '" onclick="event.stopPropagation();' + (canStatus(t) ? 'toggleDone(\'' + t.id + '\')' : '') + '">' + (done ? '✓' : '') + '</div>' +
+    '<div style="flex:1;min-width:0"><div class="t-name ' + (isClosed(t) ? 'done' : '') + '">' + esc(t.name) + '</div>' +
+    '<div class="t-sub"><span style="color:' + catColor(t.category) + '">●</span> ' + esc(t.category || 'Chưa có danh mục') + (t.desc ? ' · ' + esc(t.desc.slice(0, 80)) : '') + '</div>' +
+    '<div class="chips"><span class="chip">👤 ' + esc(userName(t.owner)) + '</span>' +
+    '<span class="chip ' + (isOverdue(t) ? 'red' : '') + '">📅 ' + when + (isOverdue(t) ? ' · quá hạn' : '') + '</span>' +
+    '<span class="chip ' + (PRI_CLASS[t.priority] || '') + '">' + esc(t.priority) + '</span>' +
+    '<span class="chip">' + esc(t.status) + '</span>' +
+    (t.important ? '<span class="chip amb">Quan trọng</span>' : '') + (t.urgent ? '<span class="chip red">Khẩn cấp</span>' : '') +
+    (t.recurring !== 'Không lặp' ? '<span class="chip">↻ ' + esc(t.recurring) + '</span>' : '') +
+    (subs.length ? '<span class="chip">☑ ' + sd + '/' + subs.length + '</span>' : '') +
+    ((t.attachments || []).length ? '<span class="chip">📎 ' + t.attachments.length + '</span>' : '') +
+    (t.resultLink ? '<a class="chip grn" href="' + esc(t.resultLink) + '" target="_blank" onclick="event.stopPropagation()">Kết quả ↗</a>' : '') +
+    (t.archived ? '<span class="chip">Đã lưu trữ</span>' : '') +
+    '</div></div></div>';
+}
+function viewList(v) {
+  var list = applyQS(v.list()).sort(v.id === 'done' ? function (a, b) { return tsKey(b.completedAt).localeCompare(tsKey(a.completedAt)); } : sortT);
+  var body = list.length ? list.map(taskCard).join('') : '<div class="card empty">Không có task nào.</div>';
+  return header(v.label) + searchBar() + '<div class="list">' + body + '</div>' + (P().create ? '<button class="add" onclick="openTask(null,{due:\'' + (v.id === 'today' ? today() : '') + '\'})">+ Thêm task</button>' : '');
+}
+
+/* ======================= TẤT CẢ TASK (bảng + thao tác hàng loạt) ======================= */
+function viewAll() {
+  var list = applyQS(D.tasks.filter(function (t) {
+    if (!S.fArch && t.archived) return false;
+    if (S.fStatus && t.status !== S.fStatus) return false;
+    if (S.fCat && t.category !== S.fCat) return false;
+    if (S.fPri && t.priority !== S.fPri) return false;
+    if (S.fOwner && t.owner !== S.fOwner) return false;
+    return true;
+  })).sort(sortT);
+  function sel(id, val, opts, all) { return '<select onchange="S.' + id + '=this.value;render()"><option value="">' + all + '</option>' + opts.map(function (o) { var v = o.v || o; return '<option value="' + esc(v) + '"' + (val === v ? ' selected' : '') + '>' + esc(o.l || o) + '</option>'; }).join('') + '</select>'; }
+  var nsel = Object.keys(S.sel).filter(function (k) { return S.sel[k]; }).length;
+  var h = header('Tất cả task') + searchBar() + '<div class="filters">' +
+    sel('fStatus', S.fStatus, D.consts.status, 'Mọi trạng thái') + sel('fCat', S.fCat, D.categories.map(function (c) { return c.name; }), 'Mọi danh mục') +
+    sel('fPri', S.fPri, D.consts.priority, 'Mọi ưu tiên') + sel('fOwner', S.fOwner, D.users.map(function (u) { return { v: u.email, l: u.name || u.email }; }), 'Mọi người làm') +
+    '<label class="chk"><input type="checkbox" ' + (S.fArch ? 'checked' : '') + ' onchange="S.fArch=this.checked;render()"> Gồm task đã lưu trữ</label>' +
+    '<span class="note">' + list.length + ' task</span></div>';
+  if (nsel && isMgr()) {
+    h += '<div class="bulk"><b>' + nsel + ' đã chọn</b>' +
+      '<select id="bkStatus"><option value="">Đổi trạng thái…</option>' + D.consts.status.map(function (s) { return '<option>' + s + '</option>'; }).join('') + '</select>' +
+      '<select id="bkCat"><option value="">Đổi danh mục…</option>' + D.categories.map(function (c) { return '<option>' + esc(c.name) + '</option>'; }).join('') + '</select>' +
+      '<select id="bkPri"><option value="">Đổi ưu tiên…</option>' + D.consts.priority.map(function (s) { return '<option>' + s + '</option>'; }).join('') + '</select>' +
+      '<button class="btn s p" onclick="bulkApply()">Áp dụng</button><button class="btn s" onclick="bulkApply({archived:true})">Lưu trữ</button>' +
+      '<button class="btn s" onclick="bulkApply({archived:false})">Bỏ lưu trữ</button><button class="btn s" onclick="S.sel={};render()">Bỏ chọn</button></div>';
+  }
+  var bulkOk = isMgr();
+  h += '<div style="overflow:auto"><table class="tbl"><tr><th>' + (bulkOk ? '<input type="checkbox" onchange="selAll(this.checked)">' : '') + '</th><th>ID</th><th>Tên task</th><th class="hide-m">Danh mục</th><th class="hide-m">Người làm</th><th>Hạn</th><th>Ưu tiên</th><th>Trạng thái</th></tr>' +
+    list.map(function (t) {
+      return '<tr class="' + (isClosed(t) ? 'closed' : '') + '"><td>' + (bulkOk ? '<input type="checkbox" ' + (S.sel[t.id] ? 'checked' : '') + ' onchange="S.sel[\'' + t.id + '\']=this.checked;render()">' : '') + '</td><td>' + t.id + '</td>' +
+        '<td><a href="#" onclick="openTask(\'' + t.id + '\');return false">' + esc(t.name) + '</a>' + (t.archived ? ' <span class="chip">lưu trữ</span>' : '') + '</td>' +
+        '<td class="hide-m"><span style="color:' + catColor(t.category) + '">●</span> ' + esc(t.category) + '</td><td class="hide-m">' + esc(userName(t.owner)) + '</td>' +
+        '<td class="' + (isOverdue(t) ? 'bad' : '') + '">' + (t.due ? vnFull(t.due) + (t.time ? ' ' + t.time : '') : '—') + '</td><td>' + esc(t.priority) + '</td><td>' + esc(t.status) + '</td></tr>';
+    }).join('') + '</table></div>';
+  return h;
+}
+function selAll(on) { applyQS(D.tasks.filter(function (t) { return S.fArch || !t.archived; })).forEach(function (t) { S.sel[t.id] = on; }); render(); }
+function bulkApply(extra) {
+  var ids = Object.keys(S.sel).filter(function (k) { return S.sel[k]; });
+  var p = extra || {};
+  if (!extra) { var a = $('#bkStatus').value, b = $('#bkCat').value, c = $('#bkPri').value; if (a) p.status = a; if (b) p.category = b; if (c) p.priority = c; }
+  if (!Object.keys(p).length) return toast('Chọn ít nhất một thay đổi.');
+  toast('Đang cập nhật ' + ids.length + ' task…');
+  call('apiBulkUpdate', ids, p).then(function () { S.sel = {}; return reload(); }).then(function () { toast('Đã cập nhật.'); }).catch(err);
+}
+
+/* ======================= TỔNG QUAN ======================= */
+function viewOverview() {
+  var L = applyQS(live()), open = L.filter(isOpen), od = open.filter(isOverdue), d = today(), ws = weekStartOf(d);
+  var doneW = L.filter(function (t) { return t.status === 'Hoàn thành' && t.completedAt && toYmd(t.completedAt) >= ws; });
+  var done = L.filter(function (t) { return t.status === 'Hoàn thành'; });
+  var rate = L.length ? Math.round(done.length * 100 / L.length) : 0;
+  function stat(n, l, c) { return '<div class="card stat"><b class="' + (c || '') + '">' + n + '</b><span>' + l + '</span></div>'; }
+  var h = header('Tổng quan') + searchBar() + '<div class="grid g4">' + stat(L.length, 'Tổng task (chưa lưu trữ)') + stat(open.length, 'Đang mở') + stat(od.length, 'Quá hạn', od.length ? 'bad' : '') +
+    stat(open.filter(function (t) { return t.due === d; }).length, 'Hạn hôm nay') + stat(doneW.length, 'Xong tuần này', 'ok') + stat(rate + '%', 'Tỷ lệ hoàn thành') + '</div>';
+  function bars(title, keys, fn, colorFn) {
+    var max = Math.max.apply(null, keys.map(fn).concat([1]));
+    return '<div class="card" style="margin-top:12px"><b>' + title + '</b>' + keys.map(function (k) { var n = fn(k); return '<div style="margin-top:8px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>' + esc(k || 'Chưa có danh mục') + '</span><span>' + n + '</span></div><div class="bar"><i style="width:' + (n * 100 / max) + '%;background:' + (colorFn ? colorFn(k) : 'var(--c)') + '"></i></div></div>'; }).join('') + '</div>';
+  }
+  var cats = D.categories.map(function (c) { return c.name; }).concat(['']);
+  h += '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">' +
+    bars('Theo trạng thái', D.consts.status, function (s) { return L.filter(function (t) { return t.status === s; }).length; }) +
+    bars('Việc đang mở theo danh mục', cats, function (c) { return open.filter(function (t) { return (t.category || '') === c; }).length; }, catColor) +
+    bars('Việc đang mở theo ưu tiên', D.consts.priority, function (p) { return open.filter(function (t) { return t.priority === p; }).length; }) + '</div>';
+  if (od.length) h += '<div class="sec">Quá hạn</div><div class="list">' + od.sort(sortT).map(taskCard).join('') + '</div>';
+  return h;
+}
+function tsKey(ts) { var m = String(ts || '').match(/(\d{1,2}):(\d{2})/); return toYmd(ts) + ' ' + (m ? ('0' + m[1]).slice(-2) + ':' + m[2] : '00:00'); }
+function toYmd(ts) { var m = String(ts).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m ? m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : String(ts).slice(0, 10); }
+
+/* ======================= KANBAN ======================= */
+function mini(t) { return '<div class="mini' + (isClosed(t) ? ' closed' : '') + '" draggable="' + (canStatus(t) ? 'true' : 'false') + '" data-id="' + t.id + '" onclick="openTask(\'' + t.id + '\')"><div style="border-left:3px solid ' + catColor(t.category) + ';padding-left:6px"><b>' + esc(t.name) + '</b><div class="s">' + (t.due ? vn(t.due) + (t.time ? ' ' + t.time : '') : 'Không hạn') + ' · ' + esc(t.priority) + (isOverdue(t) ? ' · <span class="bad">quá hạn</span>' : '') + '</div></div></div>'; }
+function viewKanban() {
+  var L = applyQS(live());
+  return header('Kanban') + searchBar() + '<div class="note" style="margin-bottom:8px">Kéo thả thẻ sang cột khác để đổi trạng thái.</div><div class="kan">' + D.consts.status.map(function (s) {
+    var list = L.filter(function (t) { return t.status === s; }).sort(sortT);
+    return '<div class="col" data-drop="status" data-val="' + s + '"><h4><span>' + s + '</span><span>' + list.length + '</span></h4>' + list.map(mini).join('') + '</div>';
+  }).join('') + '</div>';
+}
+/* ======================= EISENHOWER ======================= */
+function viewEisen() {
+  var L = applyQS(live()).filter(isOpen);
+  var Q = [['1', 'Quan trọng & Khẩn cấp — Làm ngay', true, true], ['2', 'Quan trọng, không khẩn — Lên lịch', true, false], ['3', 'Khẩn, không quan trọng — Giao việc', false, true], ['4', 'Không quan trọng & không khẩn — Loại bỏ', false, false]];
+  return header('Eisenhower') + searchBar() + '<div class="note" style="margin-bottom:8px">Kéo thả để đổi Quan trọng / Khẩn cấp (ưu tiên được tính lại tự động).</div><div class="eis">' + Q.map(function (q) {
+    var list = L.filter(function (t) { return t.important === q[2] && t.urgent === q[3]; }).sort(sortT);
+    return '<div class="col" data-drop="eisen" data-val="' + q[0] + '"><h4><span>' + q[1] + '</span><span>' + list.length + '</span></h4>' + list.map(mini).join('') + '</div>';
+  }).join('') + '</div>';
+}
+function bindDnD() {
+  $$('.mini[draggable="true"]').forEach(function (el) { el.ondragstart = function (e) { e.dataTransfer.setData('text', el.getAttribute('data-id')); }; });
+  $$('[data-drop]').forEach(function (c) {
+    c.ondragover = function (e) { e.preventDefault(); c.classList.add('over'); };
+    c.ondragleave = function () { c.classList.remove('over'); };
+    c.ondrop = function (e) {
+      e.preventDefault(); c.classList.remove('over');
+      var id = e.dataTransfer.getData('text'), kind = c.getAttribute('data-drop'), val = c.getAttribute('data-val'), p;
+      if (kind === 'status') p = { status: val };
+      else {
+        var tt = D.tasks.filter(function (x) { return x.id === id; })[0];
+        if (tt && !canEdit(tt)) return toast('Bạn không được sửa mức Quan trọng/Khẩn cấp của task này.');
+        p = { important: val === '1' || val === '2', urgent: val === '1' || val === '3', autoPriority: true };
+      }
+      quickUpdate(id, p);
+    };
+  });
+}
+
+/* ======================= LỊCH THÁNG ======================= */
+function viewCalendar() {
+  var p = S.month.split('-'), first = new Date(+p[0], +p[1] - 1, 1), start = ymd(first);
+  start = weekStartOf(start);
+  var L = applyQS(live()), d = today();
+  var h = header('Lịch') + searchBar() + '<div class="navrow"><button class="btn s" onclick="shiftMonth(-1)">‹</button><b style="min-width:130px;text-align:center">Tháng ' + (+p[1]) + '/' + p[0] + '</b><button class="btn s" onclick="shiftMonth(1)">›</button><button class="btn s" onclick="S.month=today().slice(0,7);render()">Tháng này</button></div><div class="cal">';
+  ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].forEach(function (w) { h += '<div class="h">' + w + '</div>'; });
+  for (var i = 0; i < 42; i++) {
+    var day = addD(start, i), inM = day.slice(0, 7) === S.month;
+    var ev = L.filter(function (t) { return covers(t, day); }).sort(sortT);
+    h += '<div class="d ' + (inM ? '' : 'o ') + (day === d ? 't' : '') + '" onclick="S.day=\'' + day + '\';go(\'dayview\')"><span class="num">' + (+day.slice(8)) + '</span>' +
+      ev.slice(0, 4).map(function (t) { return '<span class="ev ' + (isClosed(t) ? 'done' : (noCat(t) ? 'nocat' : '')) + '" style="background:' + catColor(t.category) + '" onclick="event.stopPropagation();openTask(\'' + t.id + '\')">' + (t.time ? t.time + ' ' : '') + esc(t.name) + '</span>'; }).join('') +
+      (ev.length > 4 ? '<span class="note">+' + (ev.length - 4) + ' nữa</span>' : '') + '</div>';
+  }
+  return h + '</div>';
+}
+function shiftMonth(n) { var p = S.month.split('-'), d = new Date(+p[0], +p[1] - 1 + n, 1); S.month = ymd(d).slice(0, 7); render(); }
+
+/* ======================= LỊCH NGÀY ======================= */
+function viewDay() {
+  var day = S.day, L = applyQS(live()).filter(function (t) { return covers(t, day); });
+  var allday = L.filter(function (t) { return !t.time || t.durationDays > 1; }), timed = L.filter(function (t) { return t.time && !(t.durationDays > 1); });
+  var dd = pd(day);
+  var h = header('Lịch ngày') + searchBar() + '<div class="navrow"><button class="btn s" onclick="S.day=addD(S.day,-1);render()">‹</button><input type="date" class="inp" style="width:auto" value="' + day + '" onchange="S.day=this.value;render()"><button class="btn s" onclick="S.day=addD(S.day,1);render()">›</button><button class="btn s" onclick="S.day=today();render()">Hôm nay</button><b>' + WD[dd.getDay()] + ', ' + vnFull(day) + '</b></div>';
+  h += '<div class="card" style="margin-bottom:10px"><b>Cả ngày / không giờ cụ thể</b><div class="list" style="margin-top:8px">' + (allday.length ? allday.map(taskCard).join('') : '<span class="note">Không có</span>') + '</div></div><div class="hours">';
+  for (var hr = 0; hr < 24; hr++) {
+    var hh = ('0' + hr).slice(-2), items = timed.filter(function (t) { return t.time.slice(0, 2) === hh; }).sort(sortT);
+    h += '<div class="hr"><div class="l">' + hh + ':00</div><div class="c" ondblclick="if(P().create)openTask(null,{due:\'' + day + '\',time:\'' + hh + ':00\'})">' + items.map(function (t) { return '<span class="ev ' + (isClosed(t) ? 'done' : (noCat(t) ? 'nocat' : '')) + '" style="background:' + catColor(t.category) + ';font-size:12px;padding:3px 8px;cursor:pointer" onclick="openTask(\'' + t.id + '\')">' + t.time + ' ' + esc(t.name) + (t.durationMin ? ' (' + t.durationMin + 'p)' : '') + '</span>'; }).join('') + '</div></div>';
+  }
+  return h + '</div><div class="note" style="margin-top:6px">Nhấp đúp vào một khung giờ để tạo task tại giờ đó.</div>';
+}
+
+/* ======================= TUẦN ======================= */
+function viewWeek() {
+  var ws = S.weekStart, L = applyQS(live()), d = today();
+  var h = header('Tuần') + searchBar() + '<div class="navrow"><button class="btn s" onclick="S.weekStart=addD(S.weekStart,-7);render()">‹</button><b>' + vnFull(ws) + ' → ' + vnFull(addD(ws, 6)) + '</b><button class="btn s" onclick="S.weekStart=addD(S.weekStart,7);render()">›</button><button class="btn s" onclick="S.weekStart=weekStartOf(today());render()">Tuần này</button></div><div class="week">';
+  for (var i = 0; i < 7; i++) {
+    var day = addD(ws, i), list = L.filter(function (t) { return covers(t, day); }).sort(sortT), dd = pd(day);
+    h += '<div class="col" style="' + (day === d ? 'outline:2px solid var(--c)' : '') + '"><h4><span>' + WDs[dd.getDay()] + ' ' + vn(day) + '</span><span>' + list.length + '</span></h4>' + list.map(mini).join('') +
+      (P().create ? '<button class="add" style="font-size:12px;padding:4px" onclick="openTask(null,{due:\'' + day + '\'})">+ Thêm</button>' : '') + '</div>';
+  }
+  return h + '</div>';
+}
+
+/* ======================= TIMELINE ======================= */
+function viewTimeline() {
+  var st = S.tlStart, N = 35, d = today(), en = addD(st, N - 1);
+  var L = applyQS(live()).filter(function (t) { return t.due && t.due >= st && startOf(t) <= en; }).sort(function (a, b) { var c = (isClosed(a) ? 1 : 0) - (isClosed(b) ? 1 : 0); return c || (startOf(a) < startOf(b) ? -1 : 1); });
+  var h = header('Timeline') + searchBar() + '<div class="navrow"><button class="btn s" onclick="S.tlStart=addD(S.tlStart,-14);render()">‹ 2 tuần</button><b>' + vnFull(st) + ' → ' + vnFull(en) + '</b><button class="btn s" onclick="S.tlStart=addD(S.tlStart,14);render()">2 tuần ›</button><button class="btn s" onclick="S.tlStart=addD(weekStartOf(today()),-7);render()">Về hiện tại</button></div><div class="tl"><table><tr><th class="n">Task</th>';
+  for (var i = 0; i < N; i++) { var day = addD(st, i); h += '<th class="' + (day === d ? 'today' : '') + '">' + (+day.slice(8)) + '<br>' + WDs[pd(day).getDay()] + '</th>'; }
+  h += '</tr>';
+  L.forEach(function (t) {
+    h += '<tr class="' + (isClosed(t) ? 'closed' : '') + '"><td class="n"><a href="#" onclick="openTask(\'' + t.id + '\');return false">' + esc(t.name) + '</a></td>';
+    for (var i = 0; i < N; i++) { var day = addD(st, i), on = covers(t, day); h += '<td class="' + (on ? 'on ' + (isClosed(t) ? 'done' : (noCat(t) ? 'nocat' : '')) : (day === d ? 'today' : '')) + '" style="' + (on ? 'background:' + catColor(t.category) : '') + '" title="' + esc(t.name) + '"></td>'; }
+    h += '</tr>';
+  });
+  if (!L.length) h += '<tr><td class="n empty" colspan="' + (N + 1) + '">Không có task có ngày trong khoảng này.</td></tr>';
+  return h + '</table></div><div class="note" style="margin-top:6px">Task nhiều ngày hiển thị từ ngày bắt đầu đến hạn chót.</div>';
+}
+
+/* ======================= CẬP NHẬT NHANH ======================= */
+function replaceTask(t) { for (var i = 0; i < D.tasks.length; i++) if (D.tasks[i].id === t.id) { D.tasks[i] = t; return; } D.tasks.push(t); }
+// Đẩy lên Google Calendar ở chế độ nền sau khi lưu (máy chủ hoãn bước này để phản hồi nhanh)
+function gcalAfter(r) {
+  var ids = (r && r.gcalPending) || [];
+  if (r && r.spawned && ids.indexOf(r.spawned.id) < 0 && r.spawned.gcalPending) ids = ids.concat(r.spawned.gcalPending);
+  if (ids.length) call('apiGcalPushTasks', ids).catch(function () {});
+}
+// Cập nhật nhanh (kéo thả Kanban/Eisenhower, tick hoàn thành): đổi ngay trên màn hình, lưu nền.
+// Các lần sửa cùng một task được xếp hàng tuần tự để kết quả cuối luôn đúng thứ tự thao tác.
+var QU = {}, QN = {};
+function nowTs() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; var y = today().split('-'); return y[2] + '/' + y[1] + '/' + y[0] + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+function quickUpdate(id, patch) {
+  var t = D.tasks.filter(function (x) { return x.id === id; })[0];
+  if (t) {
+    var o = Object.assign({}, t);
+    if ('status' in patch) { o.status = patch.status; o.completedAt = patch.status === 'Hoàn thành' ? (t.completedAt || nowTs()) : ''; o.updatedAt = nowTs(); }
+    if ('important' in patch) o.important = !!patch.important;
+    if ('urgent' in patch) o.urgent = !!patch.urgent;
+    replaceTask(o); render();
+  }
+  QN[id] = (QN[id] || 0) + 1;
+  QU[id] = (QU[id] || Promise.resolve()).then(function () {
+    return call('apiUpdateTask', id, patch).then(function (r) {
+      QN[id]--;
+      if (r.spawned) { replaceTask(r.spawned); toast('Đã tạo kỳ tiếp theo: ' + vnFull(r.spawned.due)); }
+      if (!QN[id]) replaceTask(r.task); // còn thao tác chờ thì giữ trạng thái đang hiển thị
+      if (!$('#modalRoot .modal')) render();
+      gcalAfter(r);
+    }, function (e) {
+      QN[id]--; err(e); return reload();
+    });
+  });
+}
+function toggleDone(id) {
+  var t = D.tasks.filter(function (x) { return x.id === id; })[0];
+  quickUpdate(id, { status: t.status === 'Hoàn thành' ? 'Chưa làm' : 'Hoàn thành' });
+}
+
+/* ======================= FORM TASK ======================= */
+var FT = null; // task đang sửa
+function modal(title, body, foot, wide) {
+  $('#modalRoot').innerHTML = '<div class="mask" onclick="if(event.target===this)closeModal()"><div class="modal" style="' + (wide ? 'width:min(860px,100%)' : '') + '"><div class="hd"><b>' + title + '</b><button class="x" onclick="closeModal()">✕</button></div><div class="bd">' + body + '</div><div class="ft">' + foot + '</div></div></div>';
+}
+function closeModal() { $('#modalRoot').innerHTML = ''; FT = null; }
+
+function openTask(id, preset) {
+  var t = id ? JSON.parse(JSON.stringify(D.tasks.filter(function (x) { return x.id === id; })[0])) : {
+    id: '', name: '', category: '', owner: D.me.email, status: 'Chưa làm', priority: '', important: false, urgent: false, due: '', time: '', durationMin: 0,
+    durationDays: 0, desc: '', recurring: 'Không lặp', subtasks: [], followers: [D.me.email], attachments: [], resultLink: '', archived: false
+  };
+  if (preset) for (var k in preset) if (preset[k] !== '') t[k] = preset[k];
+  t._mode = id ? (t.due ? (t.durationDays > 1 ? 'multi' : 'one') : 'none') : 'one';
+  t._kind = catType(t.category) || 'Cá nhân';
+  t._autoPri = !id;
+  FT = t;
+  if (id && !canEdit(t)) return renderReadOnly();
+  if (!P().assign) t.owner = id ? t.owner : D.me.email;
+  renderForm();
+}
+// Xem task (Member / không có quyền sửa): chỉ đổi trạng thái + tick việc con nếu được phép
+function renderReadOnly() {
+  var t = FT, st = canStatus(t);
+  var when = t.due ? (t.durationDays > 1 ? vnFull(startOf(t)) + ' → ' + vnFull(t.due) : vnFull(t.due) + (t.time ? ' ' + t.time : '') + (t.durationMin ? ' (' + t.durationMin + ' phút)' : '')) : 'Bất cứ lúc nào';
+  function row(l, v) { return '<div class="f"><label>' + l + '</label><div>' + v + '</div></div>'; }
+  var b = '<div style="font-size:17px;font-weight:700;margin-bottom:10px">' + esc(t.name) + '</div>' +
+    '<div class="row2">' + row('Danh mục', '<span style="color:' + catColor(t.category) + '">●</span> ' + esc(t.category || '—')) + row('Người làm', esc(userName(t.owner))) + '</div>' +
+    '<div class="row2">' + row('Thời gian', when) + row('Ưu tiên', esc(t.priority) + (t.important ? ' · Quan trọng' : '') + (t.urgent ? ' · Khẩn cấp' : '')) + '</div>' +
+    (t.recurring !== 'Không lặp' ? row('Lặp lại', esc(t.recurring)) : '') +
+    '<div class="f"><label>Trạng thái</label>' + (st ? '<select id="roStatus" class="inp">' + D.consts.status.map(function (s) { return '<option' + (t.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select>' : esc(t.status)) + '</div>' +
+    (t.desc ? row('Mô tả', '<div style="white-space:pre-wrap">' + esc(t.desc) + '</div>') : '') +
+    ((t.subtasks || []).length ? '<div class="sec">☑ Việc con</div><div class="subs">' + t.subtasks.map(function (x, i) { return '<div class="it"><input type="checkbox" class="roSub" data-i="' + i + '"' + (x.done ? ' checked' : '') + (st ? '' : ' disabled') + '> <span>' + esc(x.text) + '</span></div>'; }).join('') + '</div>' : '') +
+    ((t.attachments || []).length ? '<div class="sec">📎 Đính kèm</div>' + t.attachments.map(function (a) { return '<div><a href="' + esc(a.url) + '" target="_blank">' + esc(a.name) + '</a></div>'; }).join('') : '') +
+    (t.resultLink ? row('Link kết quả', '<a href="' + esc(t.resultLink) + '" target="_blank">' + esc(t.resultLink) + '</a>') : '') +
+    '<div class="note">' + (st ? 'Bạn được đổi trạng thái và tick việc con của task này.' : 'Bạn chỉ được xem task này.') + '</div>';
+  var f = '<span class="sp"></span><button class="btn" onclick="closeModal()">Đóng</button>' + (st ? '<button class="btn p" id="saveBtn" onclick="saveReadOnly()">Lưu</button>' : '');
+  modal('Chi tiết task', b, f);
+}
+function saveReadOnly() {
+  var t = FT, subs = (t.subtasks || []).map(function (x) { return { text: x.text, done: x.done }; });
+  $$('.roSub').forEach(function (c) { subs[+c.getAttribute('data-i')].done = c.checked; });
+  $('#saveBtn').disabled = true;
+  call('apiUpdateTask', t.id, { status: $('#roStatus').value, subtasks: subs }).then(function (r) { replaceTask(r.task); if (r.spawned) replaceTask(r.spawned); closeModal(); render(); toast('Đã lưu.'); gcalAfter(r); }).catch(function (e) { $('#saveBtn').disabled = false; err(e); });
+}
+function renderForm() {
+  var t = FT, isNew = !t.id;
+  var cats = D.categories.filter(function (c) { return c.type === t._kind; });
+  var users = D.users;
+  var b = '<div class="f"><input type="text" id="fName" placeholder="Tên task…" value="' + esc(t.name) + '" style="font-size:16px"></div>' +
+    '<div class="sec">Phân loại</div>' +
+    '<div class="f"><label>Loại</label><div class="seg"><button class="' + (t._kind === 'Công việc' ? 'on' : '') + '" onclick="formKind(\'Công việc\')">🏢 Công việc</button><button class="' + (t._kind === 'Cá nhân' ? 'on' : '') + '" onclick="formKind(\'Cá nhân\')">👤 Cá nhân</button></div></div>' +
+    '<div class="row2"><div class="f"><label>Người làm</label>' + (P().assign ? '<select id="fOwner"><option value="">Chưa gán</option>' + users.map(function (u) { return '<option value="' + esc(u.email) + '"' + (t.owner === u.email ? ' selected' : '') + '>' + esc(userName(u.email)) + '</option>'; }).join('') + '</select>' : '<input type="hidden" id="fOwner" value="' + esc(t.owner) + '"><div style="padding:8px 0">' + esc(userName(t.owner)) + '</div>') + '</div>' +
+    '<div class="f"><label>Danh mục</label><select id="fCat"><option value="">— Không —</option>' + cats.map(function (c) { return '<option' + (t.category === c.name ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') +
+    (t.category && cats.every(function (c) { return c.name !== t.category; }) ? '<option selected>' + esc(t.category) + '</option>' : '') + '</select></div></div>' +
+    '<div class="f"><label>👀 Người theo dõi (nhận thông báo khi task cập nhật)</label><div>' + users.map(function (u) { return '<label class="chk"><input type="checkbox" class="fFol" value="' + esc(u.email) + '"' + ((t.followers || []).indexOf(u.email) >= 0 ? ' checked' : '') + '> ' + esc(userName(u.email)) + '</label>'; }).join('') + '</div></div>' +
+    '<div class="f"><label class="chk"><input type="checkbox" id="fImp"' + (t.important ? ' checked' : '') + '> Quan trọng</label><label class="chk"><input type="checkbox" id="fUrg"' + (t.urgent ? ' checked' : '') + '> Khẩn cấp</label></div>' +
+    '<div class="row2"><div class="f"><label>Trạng thái</label><select id="fStatus">' + D.consts.status.map(function (s) { return '<option' + (t.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div>' +
+    '<div class="f"><label>Ưu tiên</label><select id="fPri"><option value="">Tự động (theo Quan trọng/Khẩn cấp + từ khoá)</option>' + D.consts.priority.map(function (s) { return '<option' + (!t._autoPri && t.priority === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div></div>' +
+    '<div class="sec">Lịch trình</div><div class="f"><div class="seg"><button class="' + (t._mode === 'one' ? 'on' : '') + '" onclick="formMode(\'one\')">📅 1 ngày</button><button class="' + (t._mode === 'multi' ? 'on' : '') + '" onclick="formMode(\'multi\')">🗓 Nhiều ngày</button><button class="' + (t._mode === 'none' ? 'on' : '') + '" onclick="formMode(\'none\')">∞ Không giới hạn</button></div></div>';
+  if (t._mode === 'one') b += '<div class="row3"><div class="f"><label>Ngày</label><input type="date" id="fDue" value="' + esc(t.due) + '"></div><div class="f"><label>Giờ</label><input type="time" id="fTime" value="' + esc(t.time) + '"></div><div class="f"><label>Thời lượng (phút)</label><input type="number" min="0" id="fDur" value="' + (t.durationMin || '') + '" placeholder="vd: 30"></div></div>';
+  if (t._mode === 'multi') b += '<div class="row2"><div class="f"><label>Từ ngày</label><input type="date" id="fFrom" value="' + esc(startOf(t)) + '"></div><div class="f"><label>Đến ngày (hạn chót)</label><input type="date" id="fDue" value="' + esc(t.due) + '"></div></div>';
+  if (t._mode !== 'none') b += '<div class="f"><label>↻ Lặp lại</label><select id="fRep">' + D.consts.repeat.map(function (s) { return '<option' + (t.recurring === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select><div class="note">Khi đánh dấu Hoàn thành, task kỳ tiếp theo được tạo tự động.</div></div>';
+  b += '<div class="sec">Mô tả</div><div class="f"><textarea id="fDesc" rows="3" placeholder="Ghi chú thêm về task…">' + esc(t.desc) + '</textarea></div>' +
+    '<div class="sec" style="display:flex;justify-content:space-between"><span>☑ Việc con</span><span><select class="inp" style="width:auto;padding:2px 6px;font-size:12px" onchange="insertTpl(this.value);this.value=\'\'"><option value="">Chèn từ mẫu…</option>' + D.templates.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>'; }).join('') + '</select> <button class="btn s" onclick="saveAsTpl()">Lưu thành mẫu</button></span></div>' +
+    '<div class="subs">' + (t.subtasks || []).map(function (s, i) { return '<div class="it"><input type="checkbox" ' + (s.done ? 'checked' : '') + ' onchange="FT.subtasks[' + i + '].done=this.checked"><input type="text" value="' + esc(s.text) + '" onchange="FT.subtasks[' + i + '].text=this.value"><button class="x" onclick="syncForm();FT.subtasks.splice(' + i + ',1);renderForm()">✕</button></div>'; }).join('') +
+    '<div class="it"><input type="text" id="fNewSub" placeholder="Thêm việc con… (Enter)" onkeydown="if(event.key===\'Enter\'){addSub()}"><button class="btn s" onclick="addSub()">+</button></div></div>' +
+    '<div class="sec">📎 Đính kèm</div><div>' + (t.attachments || []).map(function (a, i) { return '<div class="it" style="display:flex;gap:8px;align-items:center;padding:3px 0">' + (a.type === 'file' ? '📄' : '🔗') + ' <a href="' + esc(a.url) + '" target="_blank" style="flex:1">' + esc(a.name) + '</a><button class="x" onclick="syncForm();FT.attachments.splice(' + i + ',1);renderForm()">✕</button></div>'; }).join('') +
+    '<div class="row2" style="margin-top:6px"><input type="text" class="inp" id="fAttName" placeholder="Tên tài liệu (vd: Hợp đồng)"><input type="url" class="inp" id="fAttUrl" placeholder="https://…"></div>' +
+    '<div style="display:flex;gap:8px;margin-top:6px;align-items:center"><button class="btn s" onclick="addLink()">+ Thêm link</button><label class="btn s">📁 Tải file (≤50MB)<input type="file" id="fFile" style="display:none" onchange="uploadFile(this)"></label><span class="note" id="upNote"></span></div></div>' +
+    '<div class="sec">🔗 Link kết quả</div><div class="f"><input type="url" id="fRes" value="' + esc(t.resultLink) + '" placeholder="https://… (file, sheet, drive… để xem kết quả)"></div>' +
+    (t.id ? '<div class="note">' + t.id + ' · Tạo ' + esc(t.createdAt) + ' bởi ' + esc(t.createdBy) + (t.updatedAt ? ' · Cập nhật ' + esc(t.updatedAt) + ' bởi ' + esc(t.updatedBy) : '') + (t.completedAt ? ' · Xong ' + esc(t.completedAt) : '') + '</div>' : '');
+  var f = (t.id ? (P().del ? '<button class="btn d" onclick="hardDelete()">Xoá vĩnh viễn</button>' : '') + '<button class="btn" onclick="archiveToggle()">' + (t.archived ? 'Bỏ lưu trữ' : 'Lưu trữ') + '</button>' : '') +
+    '<span class="sp"></span><button class="btn" onclick="closeModal()">Huỷ</button><button class="btn p" id="saveBtn" onclick="saveTask()">' + (isNew ? 'Tạo task' : 'Lưu') + '</button>';
+  var sc = $('.modal .bd') ? $('.modal .bd').scrollTop : 0;
+  modal(isNew ? 'Task mới' : 'Sửa task', b, f);
+  $('.modal .bd').scrollTop = sc;
+  if (isNew && !t.name) setTimeout(function () { var n = $('#fName'); if (n) n.focus(); }, 30);
+}
+function syncForm() {
+  var t = FT; if (!t) return;
+  t.name = $('#fName').value; t.owner = $('#fOwner').value; t.category = $('#fCat').value;
+  t.followers = $$('.fFol').filter(function (x) { return x.checked; }).map(function (x) { return x.value; });
+  t.important = $('#fImp').checked; t.urgent = $('#fUrg').checked; t.status = $('#fStatus').value;
+  var pr = $('#fPri').value; t._autoPri = !pr; if (pr) t.priority = pr;
+  if (t._mode === 'one') { t.due = $('#fDue').value; t.time = $('#fTime').value; t.durationMin = +$('#fDur').value || 0; t.durationDays = 0; }
+  if (t._mode === 'multi') { t.due = $('#fDue').value; var fr = $('#fFrom').value; t.time = ''; t.durationDays = (fr && t.due) ? Math.max(1, Math.round((pd(t.due) - pd(fr)) / 864e5) + 1) : 0; }
+  if (t._mode === 'none') { t.due = ''; t.time = ''; t.durationDays = 0; t.recurring = 'Không lặp'; }
+  if ($('#fRep')) t.recurring = $('#fRep').value;
+  t.desc = $('#fDesc').value; t.resultLink = $('#fRes').value.trim();
+}
+function formKind(k) { syncForm(); FT._kind = k; if (FT.category && catType(FT.category) !== k) FT.category = ''; renderForm(); }
+function formMode(m) { syncForm(); FT._mode = m; if (m === 'multi' && FT.due && FT.durationDays < 2) FT.durationDays = 2; renderForm(); }
+function addSub() { syncForm(); var v = $('#fNewSub').value.trim(); if (!v) return; FT.subtasks.push({ text: v, done: false }); renderForm(); setTimeout(function () { $('#fNewSub').focus(); }, 20); }
+function insertTpl(id) { if (!id) return; syncForm(); var p = D.templates.filter(function (x) { return x.id === id; })[0]; (p.items || []).forEach(function (x) { FT.subtasks.push({ text: x, done: false }); }); renderForm(); }
+function saveAsTpl() {
+  syncForm(); if (!FT.subtasks.length) return toast('Chưa có việc con để lưu.');
+  var n = prompt('Tên mẫu việc con:'); if (!n) return;
+  call('apiSaveSubtaskTemplate', { name: n, items: FT.subtasks.map(function (s) { return s.text; }) }).then(function (r) { D.templates = r; renderForm(); toast('Đã lưu mẫu.'); }).catch(err);
+}
+function addLink() {
+  syncForm(); var u = $('#fAttUrl').value.trim(), n = $('#fAttName').value.trim();
+  if (!/^https?:\/\//i.test(u)) return toast('Link phải bắt đầu bằng http:// hoặc https://');
+  FT.attachments.push({ name: n || u, url: u, type: 'link' }); renderForm();
+}
+// Tải file theo từng phần ~4MB (tối đa 50MB); lỗi hiện cố định ngay dưới nút để không bị lỡ
+function upMsg(t, bad) { var n = $('#upNote'); if (n) { n.textContent = t; n.style.color = bad ? '#b42318' : ''; } }
+function readB64(blob) { return new Promise(function (ok, no) { var rd = new FileReader(); rd.onload = function () { ok(String(rd.result).split(',')[1] || ''); }; rd.onerror = function () { no(new Error('Không đọc được file trên máy.')); }; rd.readAsDataURL(blob); }); }
+function uploadFile(inp) {
+  var f = inp.files && inp.files[0]; inp.value = ''; if (!f) return;
+  syncForm();
+  if (f.size > 50 * 1024 * 1024) return upMsg('✕ "' + f.name + '" nặng ' + (f.size / 1048576).toFixed(1) + 'MB, vượt giới hạn 50MB. Hãy tải lên Google Drive rồi dùng "+ Thêm link".', true);
+  if (!f.size) return upMsg('✕ File rỗng.', true);
+  upMsg('Đang tải lên… 0%');
+  call('apiUploadStart', f.name, f.type, f.size).then(function (s) {
+    var off = 0;
+    function next() {
+      return readB64(f.slice(off, off + s.chunk)).then(function (b64) { return call('apiUploadChunk', s.id, b64, off); }).then(function (r) {
+        if (r.done) return r.att;
+        off = r.next; upMsg('Đang tải lên… ' + Math.round(off * 100 / f.size) + '%');
+        return next();
+      });
+    }
+    return next();
+  }).then(function (a) { FT.attachments.push(a); renderForm(); toast('Đã tải "' + a.name + '" lên Drive. Bấm Lưu để giữ vào task.', 4000); })
+    .catch(function (e) { upMsg('✕ Không tải được: ' + (e && e.message || e), true); });
+}
+function saveTask() {
+  syncForm(); var t = FT;
+  if (!t.name.trim()) return toast('Nhập tên task.');
+  if (t._mode !== 'none' && !t.due) return toast('Chọn ngày (hoặc chọn "Không giới hạn").');
+  if (t._mode === 'multi' && t.durationDays < 1) return toast('Chọn khoảng ngày hợp lệ.');
+  var payload = {
+    name: t.name, owner: t.owner, category: t.category, followers: t.followers, important: t.important, urgent: t.urgent, status: t.status,
+    due: t.due, time: t.time, durationMin: t.durationMin, durationDays: t.durationDays, recurring: t.recurring, desc: t.desc,
+    subtasks: t.subtasks, attachments: t.attachments, resultLink: t.resultLink
+  };
+  if (t._autoPri) payload.autoPriority = true; else payload.priority = t.priority;
+  $('#saveBtn').disabled = true;
+  var p = t.id ? call('apiUpdateTask', t.id, payload) : call('apiCreateTask', payload);
+  p.then(function (r) {
+    if (t.id) { replaceTask(r.task); if (r.spawned) { replaceTask(r.spawned); toast('Đã lưu. Kỳ tiếp theo: ' + vnFull(r.spawned.due)); } else toast('Đã lưu.'); }
+    else { D.tasks.push(r); toast('Đã tạo ' + r.id + ' · ưu tiên: ' + r.priority); }
+    closeModal(); render(); gcalAfter(r);
+  }).catch(function (e) { $('#saveBtn').disabled = false; err(e); });
+}
+function archiveToggle() {
+  var t = FT; call(t.archived ? 'apiUnarchiveTask' : 'apiArchiveTask', t.id).then(function (r) { replaceTask(r); closeModal(); render(); toast(r.archived ? 'Đã lưu trữ.' : 'Đã bỏ lưu trữ.'); }).catch(err);
+}
+function hardDelete() {
+  var t = FT; if (!confirm('Xoá vĩnh viễn "' + t.name + '"? Không thể hoàn tác.')) return;
+  call('apiHardDeleteTask', t.id).then(function () { D.tasks = D.tasks.filter(function (x) { return x.id !== t.id; }); closeModal(); render(); toast('Đã xoá.'); }).catch(err);
+}
+
+/* ======================= CÁ NHÂN ======================= */
+function viewProfile() {
+  var m = D.me;
+  return header('Cá nhân') + '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="card">' +
+    '<div class="f"><label>Email đăng nhập</label><b>' + esc(m.email) + '</b> <span class="chip">' + esc(m.role) + '</span></div>' +
+    '<div class="f"><label>Tên hiển thị</label><div style="display:flex;gap:6px"><input type="text" class="inp" id="pName" value="' + esc(m.name) + '"><button class="btn s" onclick="saveProf(\'apiUpdateMyName\',\'pName\')">Lưu</button></div></div>' +
+    '<div class="f"><label>Email nhận thông báo (để trống = email đăng nhập)</label><div style="display:flex;gap:6px"><input type="email" class="inp" id="pMail" value="' + esc(m.notifyEmail) + '"><button class="btn s" onclick="saveProf(\'apiUpdateNotifyEmail\',\'pMail\')">Lưu</button></div></div>' +
+    '<div class="f"><label>Telegram Chat ID</label><div style="display:flex;gap:6px"><input type="text" class="inp" id="pTg" value="' + esc(m.telegramChatId) + '"><button class="btn s" onclick="saveProf(\'apiUpdateTelegramChatId\',\'pTg\')">Lưu</button><button class="btn s" onclick="testCh(\'apiTestTelegramSend\')">Gửi thử</button></div><div class="note">Nhắn /start cho bot Telegram, rồi lấy chat ID (vd: qua @userinfobot).</div></div>' +
+    '<div class="f"><label>Zalo</label><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span id="zlState" class="' + (m.zaloChatId ? 'ok' : 'note') + '">' + (m.zaloChatId ? '✔ Đã liên kết' : 'Chưa liên kết') + '</span><button class="btn s p" onclick="zaloLink()">' + (m.zaloChatId ? 'Liên kết lại' : 'Liên kết Zalo') + '</button><button class="btn s" onclick="testCh(\'apiTestZaloSend\')">Gửi thử</button>' + (D.settings.zalo_bot_link ? '<a class="btn s" href="' + esc(D.settings.zalo_bot_link) + '" target="_blank" rel="noopener">Mở bot Zalo ↗</a>' : '') + '</div>' +
+    '<div id="zlBox"></div>' +
+    '<details style="margin-top:6px"><summary class="note">Nhập Chat ID thủ công</summary><div style="display:flex;gap:6px;margin-top:6px"><input type="text" class="inp" id="pZl" value="' + esc(m.zaloChatId) + '"><button class="btn s" onclick="saveProf(\'apiUpdateZaloChatId\',\'pZl\')">Lưu</button></div></details></div>' +
+    (TOKEN ? '<button class="btn d s" onclick="logout()">Đăng xuất</button>' : '<div class="note">Bạn đang đăng nhập bằng tài khoản Google (Owner).</div>') +
+    '</div>' + myReportsCard() + '</div>';
+}
+function saveProf(fn, id) { call(fn, $('#' + id).value).then(function (m) { D.me = m; toast('Đã lưu.'); }).catch(err); }
+function testCh(fn) { toast('Đang gửi…'); call(fn).then(function (r) { toast(r === 'ok' ? 'Đã gửi thành công.' : r, 6000); }).catch(err); }
+/* Mỗi người tự tắt/bật các loại báo cáo tự động gửi cho mình (áp dụng cho mọi kênh) */
+var RTYPES = [['daily', 'Nhắc việc buổi sáng'], ['afternoon', 'Nhắc việc buổi chiều'], ['weekly', 'Báo cáo tuần'], ['event', 'Thông báo khi task được giao / thay đổi'], ['team', 'Tổng hợp đội (gửi kèm báo cáo sáng & tuần)', true]];
+function myReportsCard() {
+  var mu = D.me.muted || [];
+  return '<div class="card"><b>Nhận báo cáo tự động</b><div class="note" style="margin:4px 0 8px">Bỏ chọn loại nào thì bạn sẽ không nhận loại đó (qua mọi kênh). Loại nào được gửi đi còn tuỳ chủ ứng dụng bật trong Cài đặt → Thông báo. Tin "Nhắc việc" do quản lý bấm gửi tay vẫn luôn tới.</div>' +
+    RTYPES.filter(function (r) { return !r[2] || isMgr(); }).map(function (r) {
+      return '<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" class="rpt" value="' + r[0] + '"' + (mu.indexOf(r[0]) < 0 ? ' checked' : '') + ' onchange="saveMuted()"> ' + r[1] + '</label>';
+    }).join('') + '</div>';
+}
+function saveMuted() {
+  var muted = [].slice.call(document.querySelectorAll('.rpt')).filter(function (c) { return !c.checked; }).map(function (c) { return c.value; });
+  call('apiSetMyMuted', muted).then(function (v) { D.me.muted = v; toast('Đã lưu lựa chọn báo cáo.'); }).catch(err);
+}
+
+/* ======================= ĐỘI & NHẮC VIỆC (Owner/Manager) ======================= */
+// Nhóm việc còn mở đã quá hạn + đến hạn (hôm nay hoặc 7 ngày tới) theo người làm
+function teamGroups(scope) {
+  var td = today(), lim = scope === 'week' ? addD(td, 7) : td, map = {};
+  D.tasks.forEach(function (t) { if (!isOpen(t) || !t.due || t.due > lim) return; (map[t.owner || ''] = map[t.owner || ''] || []).push(t); });
+  return Object.keys(map).map(function (k) {
+    var ts = map[k].sort(function (a, b) { return (a.due + (a.time || '')) < (b.due + (b.time || '')) ? -1 : 1; });
+    var u = D.users.filter(function (x) { return x.email === k; })[0];
+    return { email: k, name: k ? userName(k) : 'Chưa gán người làm', user: u, overdue: ts.filter(function (t) { return t.due < td; }).length, tasks: ts };
+  }).sort(function (a, b) { return b.overdue - a.overdue || b.tasks.length - a.tasks.length; });
+}
+function viewTeam() {
+  var sc = S.teamScope || 'today', g = teamGroups(sc), td = today();
+  S.teamSel = S.teamSel || {};
+  var h = header('Đội & nhắc việc') +
+    '<div class="filters"><select class="inp" style="width:auto" onchange="S.teamScope=this.value;render()"><option value="today"' + (sc === 'today' ? ' selected' : '') + '>Quá hạn + đến hạn hôm nay</option><option value="week"' + (sc === 'week' ? ' selected' : '') + '>Quá hạn + đến hạn 7 ngày tới</option></select>' +
+    '<button class="btn s" onclick="teamSelLate()">Chọn người có việc quá hạn</button>' +
+    '<button class="btn s p" onclick="openNudge(teamPicked())">Nhắc người đã chọn</button></div>';
+  if (!g.length) return h + '<div class="card note">Không có việc nào quá hạn hoặc đến hạn trong phạm vi này. 👍</div>';
+  return h + g.map(function (x) {
+    var u = x.user, ch = x.email ? ('✉' + (u && u.hasTg ? ' · Telegram' : '') + (u && u.hasZl ? ' · Zalo' : '')) : '';
+    return '<div class="card" style="margin-bottom:10px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
+      (x.email ? '<input type="checkbox"' + (S.teamSel[x.email] ? ' checked' : '') + ' onchange="S.teamSel[\'' + esc(x.email) + '\']=this.checked">' : '') +
+      '<b>' + esc(x.name) + '</b>' + (x.overdue ? '<span class="chip" style="background:#fde8e8;color:#b42318">quá hạn ' + x.overdue + '</span>' : '') +
+      '<span class="chip">' + x.tasks.length + ' việc</span><span class="note">' + ch + '</span>' +
+      (x.email ? '<button class="btn s" style="margin-left:auto" onclick="openNudge([\'' + esc(x.email) + '\'])">📣 Nhắc</button>' : '<span class="note" style="margin-left:auto">Hãy gán người làm để nhắc được</span>') + '</div>' +
+      '<ul style="margin:8px 0 0;padding-left:20px">' + x.tasks.map(function (t) {
+        return '<li style="margin:3px 0;cursor:pointer" onclick="openTask(\'' + t.id + '\')"><span' + (t.due < td ? ' style="color:#b42318"' : '') + '>' + esc(t.name) + '</span> <span class="note">— hạn ' + vnFull(t.due) + (t.time ? ' ' + esc(t.time) : '') + ' · ' + esc(t.status) + '</span></li>';
+      }).join('') + '</ul></div>';
+  }).join('');
+}
+function teamPicked() { return Object.keys(S.teamSel || {}).filter(function (k) { return S.teamSel[k]; }); }
+function teamSelLate() { S.teamSel = {}; teamGroups(S.teamScope || 'today').forEach(function (x) { if (x.email && x.overdue) S.teamSel[x.email] = true; }); render(); }
+function openNudge(emails) {
+  if (!emails.length) return toast('Chọn ít nhất 1 người.');
+  var sc = S.teamScope || 'today';
+  var names = emails.map(function (e) { return esc(userName(e)); }).join(', ');
+  modal('📣 Nhắc việc', '<div class="f"><label>Gửi tới (' + emails.length + ')</label><div>' + names + '</div></div>' +
+    '<div class="f"><label>Danh sách việc kèm theo</label><select class="inp" id="ndScope"><option value="today"' + (sc === 'today' ? ' selected' : '') + '>Quá hạn + đến hạn hôm nay</option><option value="week"' + (sc === 'week' ? ' selected' : '') + '>Quá hạn + đến hạn 7 ngày tới</option></select><div class="note">Mỗi người chỉ nhận danh sách việc của chính họ.</div></div>' +
+    '<div class="f"><label>Lời nhắn (không bắt buộc)</label><textarea class="inp" id="ndMsg" rows="3" maxlength="500" placeholder="VD: Cập nhật tiến độ trước 16h hôm nay."></textarea></div>' +
+    '<div class="f"><label>Gửi qua</label><label><input type="checkbox" class="ndCh" value="zalo" checked> Zalo</label> &nbsp; <label><input type="checkbox" class="ndCh" value="telegram" checked> Telegram</label> &nbsp; <label><input type="checkbox" class="ndCh" value="email"> Email</label>' +
+    '<div class="note">Chỉ gửi qua kênh người nhận đã liên kết. Gmail cá nhân gửi tối đa khoảng 100 email/ngày (tính chung cả mã đăng nhập và báo cáo).</div></div>',
+    '<button class="btn" onclick="closeModal()">Huỷ</button><button class="btn p" id="ndGo" onclick="sendNudge(' + esc(JSON.stringify(emails)).replace(/&quot;/g, '&#39;') + ')">Gửi nhắc</button>');
+}
+function sendNudge(emails) {
+  var chans = [].slice.call(document.querySelectorAll('.ndCh')).filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+  if (!chans.length) return toast('Chọn ít nhất 1 kênh.');
+  $('#ndGo').disabled = true; $('#ndGo').textContent = 'Đang gửi…';
+  call('apiNudge', emails, { scope: $('#ndScope').value, msg: $('#ndMsg').value, channels: chans }).then(function (r) {
+    var CH = { email: 'Email', telegram: 'Telegram', zalo: 'Zalo' };
+    modal('Kết quả nhắc việc', '<table class="tbl">' + r.map(function (x) {
+      var st = x.error || x.skipped || Object.keys(x.result || {}).map(function (c) { var v = x.result[c]; return CH[c] + ': ' + (v === 'ok' ? '✔ đã gửi' : esc(String(v))); }).join(' · ');
+      return '<tr><td><b>' + esc(x.name || x.email) + '</b>' + (x.tasks != null ? '<div class="note">' + x.tasks + ' việc</div>' : '') + '</td><td>' + st + '</td></tr>';
+    }).join('') + '</table>', '<button class="btn p" onclick="closeModal()">Đóng</button>');
+  }).catch(function (e) { err(e); if ($('#ndGo')) { $('#ndGo').disabled = false; $('#ndGo').textContent = 'Gửi nhắc'; } });
+}
+var ACT = { create_task: 'Tạo task', update_task: 'Sửa task', hard_delete_task: 'Xoá vĩnh viễn', recurring_spawn: 'Tạo kỳ lặp', update_setting: 'Đổi cài đặt', add_category: 'Thêm danh mục', rename_category: 'Đổi tên danh mục', remove_category: 'Xoá danh mục', update_category: 'Sửa danh mục', add_user: 'Thêm người dùng', remove_user: 'Xoá người dùng', update_role: 'Đổi vai trò', transfer_ownership: 'Chuyển quyền sở hữu', export_backup: 'Xuất sao lưu', restore_backup: 'Khôi phục sao lưu', purge_archived: 'Xoá task lưu trữ', reset_tasks: 'Xoá toàn bộ task', gcal_sync: 'Đồng bộ Google Calendar', zalo_link: 'Liên kết Zalo', upload_attachment: 'Tải file đính kèm', sync_triggers: 'Cài lại trigger', update_profile: 'Sửa hồ sơ', add_template: 'Thêm mẫu việc con', update_template: 'Sửa mẫu việc con', delete_template: 'Xoá mẫu việc con', send_invite: 'Gửi lời mời', auto_archive: 'Tự động lưu trữ', login: 'Đăng nhập', otp_sent: 'Gửi mã đăng nhập', gcal_error: 'Lỗi đồng bộ lịch', nudge: 'Nhắc việc' };
+
+/* ======================= CÀI ĐẶT ======================= */
+var STABS = [['guide', '📘 Hướng dẫn'], ['notify', '🔔 Thông báo'], ['users', '👥 Người dùng'], ['tpl', '☑ Mẫu việc con'], ['cats', '🏷 Danh mục'], ['kw', '🔥 Smart keywords'], ['test', '🛠 Công cụ test'], ['backup', '💾 Sao lưu'], ['app', '⚙ Ứng dụng'], ['log', '📜 Nhật ký'], ['danger', '⚠ Vùng nguy hiểm']];
+var TAB_ROLES = { guide: ['Owner', 'Manager', 'Editor', 'Member'], notify: ['Owner'], users: ['Owner', 'Manager'], tpl: ['Owner', 'Manager', 'Editor'], cats: ['Owner', 'Manager'], kw: ['Owner', 'Manager'], test: ['Owner'], backup: ['Owner'], app: ['Owner'], log: ['Owner', 'Manager'], danger: ['Owner'] };
+function viewSettings() {
+  var tabs = STABS.filter(function (t) { return TAB_ROLES[t[0]].indexOf(D.me.role) >= 0; });
+  if (!tabs.length) return header('Cài đặt') + '<div class="card">Bạn không có quyền vào cài đặt. Thông tin của bạn sửa ở trang Cá nhân.</div>';
+  if (S._guideDefault !== false && S.setTab === 'notify' && D.me.role !== 'Owner') S.setTab = 'guide';
+  if (!tabs.some(function (t) { return t[0] === S.setTab; })) S.setTab = tabs[0][0];
+  return header('Cài đặt') + '<div class="tabs"><div class="tl2">' + tabs.map(function (t) { return '<a class="' + (S.setTab === t[0] ? 'on' : '') + '" onclick="S.setTab=\'' + t[0] + '\';render()">' + t[1] + '</a>'; }).join('') + '</div><div class="tc" id="stc">' + settingsTab() + '</div></div>';
+}
+function sw(key) { return '<label class="sw"><input type="checkbox" ' + (D.settings[key] ? 'checked' : '') + ' onchange="setS(\'' + key + '\',this.checked)"><span></span></label>'; }
+function setS(key, val, quiet) {
+  return call('apiUpdateSetting', key, val).then(function (s) { D.settings = s; if (key === 'theme_color') document.documentElement.style.setProperty('--c', s.theme_color); if (!quiet) toast('Đã lưu cài đặt.'); if (S.view === 'settings' && /^notify_|_hour|_day|auto_archive/.test(key)) loadTriggers(); }).catch(function (e) { err(e); render(); });
+}
+function numInp(key, min, max) { return '<input type="number" class="inp" style="width:90px" min="' + min + '" max="' + max + '" value="' + esc(D.settings[key]) + '" onchange="setS(\'' + key + '\',this.value)">'; }
+function settingsTab() {
+  var s = D.settings, t = S.setTab;
+  if (t === 'guide') return guideHtml();
+  if (t === 'notify') {
+    var types = [['daily', 'Nhắc việc buổi sáng', 'Quá hạn + hạn hôm nay + sắp đến hạn'], ['afternoon', 'Nhắc việc buổi chiều', 'Việc hạn hôm nay chưa xong'], ['weekly', 'Báo cáo tuần', 'Đã xong / quá hạn / 7 ngày tới'], ['event', 'Thông báo sự kiện', 'Khi task được tạo/cập nhật (gửi người làm + người theo dõi)']];
+    return '<div class="card"><b>Bật/tắt từng loại báo cáo theo từng kênh</b><div class="note" style="margin:4px 0 10px">Mặc định tất cả đều TẮT. Chỉ loại × kênh nào bật mới được gửi; trigger tự động chỉ được cài cho loại đang bật.</div>' +
+      '<table class="mx"><tr><th>Loại</th><th>Email</th><th>Telegram</th><th>Zalo</th></tr>' + types.map(function (x) { return '<tr><td><b>' + x[1] + '</b><div class="note">' + x[2] + '</div></td><td>' + sw('notify_' + x[0] + '_email') + '</td><td>' + sw('notify_' + x[0] + '_telegram') + '</td><td>' + sw('notify_' + x[0] + '_zalo') + '</td></tr>'; }).join('') + '</table></div>' +
+      '<div class="card"><b>Giờ gửi</b><div class="row3" style="margin-top:8px"><div class="f"><label>Nhắc sáng (giờ 0–23)</label>' + numInp('reminder_email_hour', 0, 23) + '</div><div class="f"><label>Nhắc chiều (giờ 0–23)</label>' + numInp('afternoon_reminder_hour', 0, 23) + '</div><div class="f"><label>Cảnh báo trước hạn (ngày)</label>' + numInp('warning_days', 0, 30) + '</div></div>' +
+      '<div class="row2"><div class="f"><label>Báo cáo tuần — thứ</label><select class="inp" onchange="setS(\'weekly_report_day\',this.value)">' + WD.map(function (w, i) { return '<option value="' + i + '"' + (+s.weekly_report_day === i ? ' selected' : '') + '>' + w + '</option>'; }).join('') + '</select></div><div class="f"><label>Báo cáo tuần — giờ</label>' + numInp('weekly_report_hour', 0, 23) + '</div></div></div>' +
+      '<div class="card"><b>Kết nối kênh</b><div class="f" style="margin-top:8px"><label>Telegram Bot Token ' + (s.telegram_bot_token_set ? '<span class="ok">(đã nhập ' + esc(s.telegram_bot_token) + ')</span>' : '<span class="note">(chưa nhập)</span>') + '</label><div style="display:flex;gap:6px"><input type="text" class="inp" id="tgTok" placeholder="123456:ABC…"><button class="btn s" onclick="saveTok(\'apiUpdateTelegramBotToken\',\'tgTok\')">Lưu</button></div></div>' +
+      '<div class="f"><label>Zalo Bot Token ' + (s.zalo_bot_token_set ? '<span class="ok">(đã nhập ' + esc(s.zalo_bot_token) + ')</span>' : '<span class="note">(chưa nhập)</span>') + '</label><div style="display:flex;gap:6px"><input type="text" class="inp" id="zlTok" placeholder="numeric_id:secret"><button class="btn s" onclick="saveTok(\'apiUpdateZaloBotToken\',\'zlTok\')">Lưu</button></div><div class="note">Tạo bot tại bot.zaloplatforms.com. Mỗi người tự liên kết ở trang Cá nhân.</div>' +
+      '<label style="margin-top:8px;display:block">Link bot Zalo (deeplink để nhân viên mở bot)</label><div style="display:flex;gap:6px"><input type="text" class="inp" id="zlLink" placeholder="https://zalo.me/…" value="' + esc(s.zalo_bot_link || '') + '"><button class="btn s" onclick="saveZlLink()">Lưu</button></div><div class="note">Lấy ở trang quản lý bot (Zalo Bot Creator → Deeplink). Link hiện ở trang Cá nhân của mọi người và trong email mời.</div>' +
+      '<button class="btn s" style="margin-top:6px" onclick="zaloDiag()">Kiểm tra bot Zalo</button><div id="zlDiag" class="note" style="margin-top:6px;white-space:pre-wrap"></div></div></div>' +
+      '<div class="card"><b>Trạng thái trigger tự động</b><div id="trg" class="note" style="margin-top:6px">Đang kiểm tra…</div><button class="btn s" style="margin-top:8px" onclick="call(\'apiInstallTriggers\').then(function(){loadTriggers();toast(\'Đã đồng bộ trigger.\')}).catch(err)">Đồng bộ lại trigger</button></div>';
+  }
+  if (t === 'users') {
+    return '<div class="card"><b>Thêm người dùng (whitelist)</b><div class="row3" style="margin-top:8px"><input type="email" class="inp" id="uMail" placeholder="email@gmail.com"><input type="text" class="inp" id="uName" placeholder="Tên hiển thị"><select class="inp" id="uRole"><option value="Member">Member – chỉ xem task của mình</option><option value="Editor">Editor – tạo/sửa task của mình</option>' + (D.me.role === 'Owner' ? '<option value="Manager">Manager – quản lý team, xoá task</option>' : '') + '</select></div>' +
+      '<label class="chk" style="margin-top:8px"><input type="checkbox" id="uInv"> Gửi email mời</label> <button class="btn p s" onclick="addUser()">Thêm</button>' +
+      '<div class="note" style="margin-top:6px">Người được thêm đăng nhập bằng cách mở link ứng dụng → nhập email → nhận mã 6 số qua email. Không cần chia sẻ file Sheets. Xoá người dùng sẽ đăng xuất họ ngay.</div></div>' +
+      '<div class="card"><b>Danh sách</b><div id="ulist" class="note">Đang tải…</div></div>';
+  }
+  if (t === 'tpl') {
+    return '<div class="card"><b>Mẫu việc con</b><div class="note">Mỗi dòng là một việc con. Dùng nút "Chèn từ mẫu" trong form task.</div><div id="tplList" style="margin-top:8px">' + D.templates.map(function (p) {
+      return '<div class="card" style="margin-bottom:8px"><div style="display:flex;gap:6px"><input type="text" class="inp" id="tn_' + p.id + '" value="' + esc(p.name) + '"><button class="btn s" onclick="saveTpl(\'' + p.id + '\')">Lưu</button><button class="btn s d" onclick="delTpl(\'' + p.id + '\')">Xoá</button></div><textarea class="inp" id="ti_' + p.id + '" rows="3" style="margin-top:6px">' + esc((p.items || []).join('\n')) + '</textarea></div>';
+    }).join('') + '</div><div class="card"><input type="text" class="inp" id="tn_new" placeholder="Tên mẫu mới"><textarea class="inp" id="ti_new" rows="3" style="margin-top:6px" placeholder="Việc con 1&#10;Việc con 2"></textarea><button class="btn p s" style="margin-top:6px" onclick="saveTpl(\'new\')">+ Thêm mẫu</button></div></div>';
+  }
+  if (t === 'cats') {
+    return '<div class="card"><b>Danh mục</b><table class="tbl" style="margin-top:8px"><tr><th>Màu</th><th>Tên</th><th>Loại</th><th></th></tr>' + D.categories.map(function (c, i) {
+      return '<tr><td><input type="color" value="' + esc(c.color) + '" onchange="catMeta(' + i + ',{color:this.value})"></td><td><input type="text" class="inp" value="' + esc(c.name) + '" onchange="catRename(' + i + ',this.value)"></td>' +
+        '<td><select class="inp" onchange="catMeta(' + i + ',{type:this.value})"><option' + (c.type === 'Cá nhân' ? ' selected' : '') + '>Cá nhân</option><option' + (c.type === 'Công việc' ? ' selected' : '') + '>Công việc</option></select></td><td><button class="btn s d" onclick="catDel(' + i + ')">Xoá</button></td></tr>';
+    }).join('') + '<tr><td><input type="color" id="ncC" value="#2F6690"></td><td><input type="text" class="inp" id="ncN" placeholder="Tên danh mục mới"></td><td><select class="inp" id="ncT"><option>Cá nhân</option><option>Công việc</option></select></td><td><button class="btn s p" onclick="catAdd()">Thêm</button></td></tr></table>' +
+      '<div class="note">Đổi tên sẽ cập nhật luôn các task đang dùng danh mục đó. Xoá danh mục sẽ để trống danh mục của các task liên quan.</div></div>';
+  }
+  if (t === 'kw') {
+    var kw = {}; try { kw = JSON.parse(s.smart_keywords || '{}'); } catch (e) {}
+    return '<div class="card"><b>Smart keywords — tự gán ưu tiên theo từ khoá trong tên task</b><div class="note">Mỗi ô cách nhau bằng dấu phẩy. Áp dụng khi ô Ưu tiên để "Tự động". Quan trọng + Khẩn cấp luôn = Khẩn cấp; chỉ một trong hai = tối thiểu Cao.</div>' +
+      ['Khẩn cấp', 'Cao', 'Thấp'].map(function (p) { return '<div class="f" style="margin-top:8px"><label>' + p + '</label><input type="text" class="inp kw" data-p="' + p + '" value="' + esc((kw[p] || []).join(', ')) + '"></div>'; }).join('') +
+      '<button class="btn p s" onclick="saveKw()">Lưu</button> <input type="text" class="inp" id="kwTest" style="width:260px;margin-left:12px" placeholder="Thử: nhập tên task"> <button class="btn s" onclick="call(\'apiPredictPriority\',$(\'#kwTest\').value,false,false).then(function(p){toast(\'Ưu tiên dự đoán: \'+p)}).catch(err)">Thử</button></div>';
+  }
+  if (t === 'test') {
+    function tb(type, ch, l) { return '<button class="btn s" onclick="testRep(\'' + type + '\',\'' + ch + '\')">' + l + '</button>'; }
+    return '<div class="card"><b>Gửi thử báo cáo cho chính tôi</b><div class="note">Gửi ngay 1 lần, không phụ thuộc công tắc bật/tắt.</div><table class="mx" style="margin-top:8px"><tr><th>Loại</th><th>Email</th><th>Telegram</th><th>Zalo</th></tr>' +
+      [['daily', 'Nhắc sáng'], ['afternoon', 'Nhắc chiều'], ['weekly', 'Báo cáo tuần']].map(function (x) { return '<tr><td>' + x[1] + '</td><td>' + tb(x[0], 'email', 'Gửi') + '</td><td>' + tb(x[0], 'telegram', 'Gửi') + '</td><td>' + tb(x[0], 'zalo', 'Gửi') + '</td></tr>'; }).join('') + '</table></div>' +
+      '<div class="card"><b>Kiểm tra hệ thống</b><div id="pre" class="note" style="margin-top:6px"></div><button class="btn s" onclick="preflight()">Chạy kiểm tra</button> <button class="btn s" onclick="testCh(\'apiTestEmail\')">Gửi email thử</button></div>';
+  }
+  if (t === 'backup') {
+    return '<div class="card"><b>Sao lưu</b><div class="note">Xuất toàn bộ task, danh mục, mẫu việc con ra file .json.</div><button class="btn p s" style="margin-top:8px" onclick="exportBk()">⬇ Tải file sao lưu</button></div>' +
+      '<div class="card"><b>Khôi phục</b><div class="note bad">Khôi phục sẽ GHI ĐÈ toàn bộ task, danh mục, mẫu việc con hiện tại.</div><input type="file" id="bkFile" accept=".json" style="margin-top:8px"> <button class="btn s d" onclick="restoreBk()">Khôi phục</button></div>';
+  }
+  if (t === 'app') {
+    return '<div class="card"><b>Giao diện</b><div class="f" style="margin-top:8px"><label>Màu chủ đạo</label><input type="color" value="' + esc(s.theme_color) + '" onchange="setS(\'theme_color\',this.value)"></div></div>' +
+      '<div class="card"><b>Link ứng dụng</b><div class="f" style="margin-top:8px"><label>URL /exec dùng trong email & thông báo</label><div style="display:flex;gap:6px"><input type="url" class="inp" id="wurl" value="' + esc(s.web_app_url) + '"><button class="btn s" onclick="setS(\'web_app_url\',$(\'#wurl\').value)">Lưu</button></div><div class="note">Link đang chạy: ' + esc(D.webAppUrl) + '</div></div></div>' +
+      '<div class="card"><b>Múi giờ</b><div style="display:flex;gap:6px;margin-top:8px"><input type="text" class="inp" id="tzI" value="' + esc(s.timezone || D.tz) + '" placeholder="Asia/Ho_Chi_Minh"><button class="btn s" onclick="setS(\'timezone\',$(\'#tzI\').value)">Lưu</button></div></div>' +
+      '<div class="card"><b>Tự động lưu trữ</b><div style="display:flex;gap:12px;align-items:center;margin-top:8px">' + sw('auto_archive_enabled') + '<span>Lưu trữ task đã xong/huỷ sau</span>' + numInp('auto_archive_days', 1, 365) + '<span>ngày (chạy 02:00 hằng ngày)</span></div></div>' +
+      '<div class="card"><b>Google Calendar — đồng bộ 2 chiều</b><div style="display:flex;gap:12px;align-items:center;margin-top:8px">' + sw('google_calendar_sync_enabled') + '<span>Đồng bộ với lịch riêng <b>"Myself task"</b> trong Google Calendar của Owner (tự tạo khi bật)</span></div>' +
+      '<ul class="note" style="margin:8px 0 0 18px;padding:0"><li>App → Lịch: task có ngày mà người làm là Owner (hoặc chưa gán) thành sự kiện; task xong có dấu ✔.</li><li>Lịch → App: sự kiện anh thêm vào lịch "Myself task" thành task mới; sửa tên/giờ trên lịch cập nhật về task; xoá sự kiện → task chuyển "Huỷ".</li><li>Tự chạy mỗi 15 phút; sửa ở đâu sau cùng thì bên đó thắng. Sự kiện lặp lại trên lịch được bỏ qua.</li></ul>' +
+      '<div id="gcInfo" class="note" style="margin-top:8px"></div><button class="btn s" style="margin-top:8px" onclick="gcSync()">Đồng bộ ngay</button></div>';
+  }
+  if (t === 'log') return '<div class="card"><b>Nhật ký thao tác</b><div id="logList" class="note" style="margin-top:8px">Đang tải…</div></div>';
+  if (t === 'danger') {
+    return '<div class="card"><b>Xoá các task đã lưu trữ</b><div class="note">Xoá vĩnh viễn mọi task đang ở trạng thái lưu trữ.</div><button class="btn s d" style="margin-top:8px" onclick="danger(\'apiPurgeArchived\',\'Xoá vĩnh viễn toàn bộ task đã lưu trữ?\')">Xoá task lưu trữ</button></div>' +
+      '<div class="card"><b>Xoá toàn bộ task</b><div class="note">Giữ danh mục, người dùng, cài đặt. Nên tải file sao lưu trước.</div><button class="btn s d" style="margin-top:8px" onclick="danger(\'apiResetTasks\',\'Xoá TOÀN BỘ task? Không thể hoàn tác.\')">Xoá toàn bộ task</button></div>';
+  }
+  return '';
+}
+/* ======================= HƯỚNG DẪN ======================= */
+// Mỗi mục: [tiêu đề, các vai trò được xem, nội dung HTML]
+var GUIDE = [
+  ['🚀 Bắt đầu nhanh (thứ tự nên làm)', ['Owner'],
+   '<ol><li><b>Danh mục</b>: tạo/sửa danh mục và màu (Cài đặt → Danh mục).</li>' +
+   '<li><b>Người dùng</b>: thêm người cần dùng chung và chọn vai trò (Cài đặt → Người dùng).</li>' +
+   '<li><b>Ứng dụng</b>: kiểm tra Link ứng dụng, Múi giờ; bật đồng bộ Google Calendar nếu cần.</li>' +
+   '<li><b>Thông báo</b>: nhập token Telegram/Zalo (nếu dùng), rồi bật từng loại báo cáo × kênh.</li>' +
+   '<li><b>Công cụ test</b>: gửi thử để chắc chắn mỗi kênh nhận được tin.</li>' +
+   '<li><b>Sao lưu</b>: tải 1 file sao lưu đầu tiên.</li></ol>'],
+  ['🔔 Thông báo (email / Telegram / Zalo)', ['Owner'],
+   '<p>Mặc định <b>mọi loại báo cáo đều TẮT</b>. Chỉ ô nào bật (loại × kênh) mới được gửi, và hệ thống chỉ cài lịch chạy tự động (trigger) cho loại đang bật.</p>' +
+   '<table class="mx"><tr><th>Loại</th><th>Nội dung</th><th>Thời điểm</th></tr>' +
+   '<tr><td>Nhắc việc buổi sáng</td><td>Việc quá hạn, hạn hôm nay, sắp đến hạn trong N ngày</td><td>Giờ "Nhắc sáng"</td></tr>' +
+   '<tr><td>Nhắc việc buổi chiều</td><td>Việc hạn hôm nay/quá hạn còn chưa xong</td><td>Giờ "Nhắc chiều"</td></tr>' +
+   '<tr><td>Báo cáo tuần</td><td>Đã xong trong tuần, quá hạn, 7 ngày tới, việc chưa có hạn</td><td>Thứ + giờ "Báo cáo tuần"</td></tr>' +
+   '<tr><td>Thông báo sự kiện</td><td>Khi task được tạo/cập nhật: gửi người làm + người theo dõi (trừ người thao tác)</td><td>Ngay lúc thao tác</td></tr></table>' +
+   '<p><b>Các bước:</b></p><ol><li>Đặt <b>Giờ gửi</b> (0–23) và số ngày <b>Cảnh báo trước hạn</b>.</li>' +
+   '<li>Nếu dùng Telegram/Zalo: nhập token ở mục <b>Kết nối kênh</b> (xem 2 mục hướng dẫn bên dưới).</li>' +
+   '<li>Bật công tắc tại ô (loại × kênh) cần dùng.</li>' +
+   '<li>Xem <b>Trạng thái trigger tự động</b>: mục nào báo "lệch cấu hình" thì bấm <b>Đồng bộ lại trigger</b>.</li>' +
+   '<li>Vào <b>Công cụ test</b> gửi thử cho chính mình.</li></ol>' +
+   '<p class="note">Mỗi người nhận báo cáo về task mình làm hoặc mình theo dõi, qua email nhận thông báo / Telegram / Zalo khai báo ở trang Cá nhân.</p>'],
+  ['✈️ Kết nối Telegram', ['Owner'],
+   '<ol><li>Trên Telegram, mở <b>@BotFather</b> → gửi <code>/newbot</code> → đặt tên → nhận <b>token</b> dạng <code>123456789:ABC…</code>.</li>' +
+   '<li>Cài đặt → Thông báo → Kết nối kênh → dán vào <b>Telegram Bot Token</b> → Lưu.</li>' +
+   '<li>Mỗi người: mở bot vừa tạo, bấm <b>Start</b>; lấy <b>Chat ID</b> của mình (ví dụ nhắn cho <b>@userinfobot</b>, bot trả về số Id).</li>' +
+   '<li>Vào trang <b>Cá nhân</b> → nhập <b>Telegram Chat ID</b> → Lưu → <b>Gửi thử</b>.</li></ol>'],
+  ['💬 Kết nối Zalo', ['Owner'],
+   '<ol><li>Vào <b>bot.zaloplatforms.com</b>, đăng nhập và tạo bot → sao chép <b>Bot Token</b> (dạng <code>số:chuỗi</code>).</li>' +
+   '<li>Cài đặt → Thông báo → Kết nối kênh → dán vào <b>Zalo Bot Token</b> → Lưu.</li>' +
+   '<li>Bấm <b>Kiểm tra bot Zalo</b> (ngay dưới ô token): phải thấy "Token hợp lệ" đúng tên bot, và "Webhook đang tắt".</li>' +
+   '<li>Trong trang quản lý bot (Zalo Bot Creator) chép <b>Deeplink</b> của bot → dán vào ô <b>Link bot Zalo</b> → Lưu. Link sẽ hiện ở trang Cá nhân của mọi người và trong email mời.</li>' +
+   '<li>Bật thông báo: Thông báo → dòng <b>Sự kiện</b> × cột <b>Zalo</b> (giao việc / đổi task sẽ báo cho người làm và người theo dõi).</li>' +
+   '<li>Mỗi người: trang <b>Cá nhân</b> → <b>Liên kết Zalo</b> → mở bot → nhắn đúng mã hiển thị (dạng <b>MT-123456</b>) → app tự nhận, bot nhắn xác nhận → bấm <b>Gửi thử</b>.</li></ol>' +
+   '<p class="note">Mỗi người có mã riêng (hiệu lực 10 phút) nên nhiều người liên kết cùng lúc vẫn đúng người. Tin nhắn không có mã sẽ được bot trả lời hướng dẫn, không gán cho ai.</p>'],
+  ['📣 Đội & nhắc việc', ['Owner', 'Manager'],
+   '<ol><li>Menu → <b>Đội & nhắc việc</b>: xem việc quá hạn + đến hạn (hôm nay hoặc 7 ngày tới) của từng người.</li>' +
+   '<li>Bấm <b>📣 Nhắc</b> ở 1 người, hoặc tick nhiều người (hoặc <b>Chọn người có việc quá hạn</b>) → <b>Nhắc người đã chọn</b>.</li>' +
+   '<li>Chọn danh sách việc kèm theo, gõ lời nhắn (tuỳ chọn), chọn kênh Zalo/Telegram/Email → <b>Gửi nhắc</b>. Mỗi người chỉ nhận việc của chính họ.</li></ol>' +
+   '<p class="note">Tin nhắc gửi tay luôn tới người nhận (không phụ thuộc công tắc báo cáo hay việc họ tự tắt báo cáo), nhưng chỉ qua kênh họ đã liên kết.</p>' +
+   '<p class="note"><b>Tổng hợp đội tự động</b>: Owner/Manager nhận thêm 1 tin "Tổng hợp đội" ngay sau báo cáo sáng và báo cáo tuần (theo cùng công tắc kênh của 2 loại này). Không muốn nhận thì bỏ chọn ở trang Cá nhân.</p>'],
+  ['👥 Người dùng & phân quyền', ['Owner', 'Manager'],
+   '<table class="mx"><tr><th>Vai trò</th><th>Được làm</th></tr>' +
+   '<tr><td>Member</td><td>Xem task mình làm/theo dõi; đổi trạng thái và tick việc con của task mình làm</td></tr>' +
+   '<tr><td>Editor</td><td>Tạo task cho chính mình; sửa task mình làm hoặc mình tạo; tạo mẫu việc con</td></tr>' +
+   '<tr><td>Manager</td><td>Xem/sửa/xoá mọi task; thêm/xoá người dùng, đổi vai trò Editor/Member; danh mục, mẫu, từ khoá; xem nhật ký</td></tr>' +
+   '<tr><td>Owner</td><td>Toàn quyền, gồm cài đặt hệ thống, sao lưu, vùng nguy hiểm, thêm Manager, chuyển Owner</td></tr></table>' +
+   '<p><b>Thêm người:</b></p><ol><li>Cài đặt → Người dùng → nhập email, tên, chọn vai trò.</li><li>Tick <b>Gửi email mời</b> (nếu muốn) → <b>Thêm</b>.</li>' +
+   '<li>Người được mời mở link ứng dụng → nhập email → nhận <b>mã 6 số</b> qua email → nhập mã → vào app (phiên đăng nhập dùng 30 ngày).</li></ol>' +
+   '<p><b>Đổi vai trò:</b> chọn lại ở cột Vai trò. <b>Xoá:</b> bấm Xoá — người đó bị đăng xuất ngay. <b>Chuyển Owner</b> (chỉ Owner): bấm Chuyển Owner, bạn sẽ thành Manager.</p>' +
+   '<p class="note">Không cần chia sẻ file Google Sheets cho ai. Mã đăng nhập hết hạn sau 10 phút; nhập sai 5 lần phải gửi lại mã; mỗi email chỉ gửi lại mã sau 60 giây.</p>'],
+  ['☑ Mẫu việc con', ['Owner', 'Manager', 'Editor'],
+   '<ol><li>Cài đặt → Mẫu việc con → nhập <b>tên mẫu</b> và danh sách việc con, <b>mỗi dòng 1 việc</b> → Thêm mẫu.</li>' +
+   '<li>Khi tạo/sửa task: mục Việc con → <b>Chèn từ mẫu…</b> → chọn mẫu.</li>' +
+   '<li>Hoặc lưu nhanh: trong form task đã có việc con → bấm <b>Lưu thành mẫu</b>.</li></ol>' +
+   '<p class="note">Editor chỉ xoá được mẫu do mình tạo; Manager/Owner xoá được mọi mẫu.</p>'],
+  ['🏷 Danh mục', ['Owner', 'Manager'],
+   '<ol><li>Thêm: chọn màu, nhập tên, chọn loại <b>Cá nhân</b> hoặc <b>Công việc</b> → Thêm.</li>' +
+   '<li>Đổi màu/loại: chỉnh trực tiếp trên dòng.</li><li>Đổi tên: sửa ô tên rồi bấm ra ngoài — mọi task đang dùng danh mục cũ được đổi theo.</li>' +
+   '<li>Xoá: các task đang dùng danh mục đó sẽ để trống danh mục.</li></ol>' +
+   '<p class="note">Loại của danh mục quyết định task thuộc nhóm "Cá nhân" hay "Công việc" khi lọc và khi chọn trong form task.</p>'],
+  ['🔥 Smart keywords (tự gán ưu tiên)', ['Owner', 'Manager'],
+   '<p>Áp dụng khi ô <b>Ưu tiên</b> trong form để "Tự động". Thứ tự xét:</p>' +
+   '<ol><li>Tick cả <b>Quan trọng</b> và <b>Khẩn cấp</b> → <b>Khẩn cấp</b>.</li><li>Tên task chứa từ khoá nhóm Khẩn cấp → Cao → Thấp (theo thứ tự đó).</li>' +
+   '<li>Tick một trong hai ô Quan trọng/Khẩn cấp → tối thiểu <b>Cao</b> (từ khoá "Thấp" bị bỏ qua).</li><li>Còn lại → <b>Trung bình</b>.</li></ol>' +
+   '<p><b>Cách sửa:</b> nhập từ khoá cách nhau bằng dấu phẩy → Lưu. Dùng ô <b>Thử</b> để kiểm tra một tên task.</p>'],
+  ['🛠 Công cụ test', ['Owner'],
+   '<ul><li><b>Gửi thử báo cáo</b>: gửi ngay 1 lần cho chính bạn qua kênh chọn, không phụ thuộc công tắc. Nếu không có việc phù hợp, app báo "báo cáo trống" và không gửi.</li>' +
+   '<li><b>Chạy kiểm tra</b>: kiểm tra đủ các sheet, đúng tiêu đề cột, đã lưu link ứng dụng, đã nhập token.</li>' +
+   '<li><b>Gửi email thử</b>: kiểm tra email nhận thông báo của bạn.</li></ul>'],
+  ['💾 Sao lưu & khôi phục', ['Owner'],
+   '<ol><li><b>Tải file sao lưu</b>: tải file .json gồm task, danh mục, mẫu việc con, người dùng. Nên làm định kỳ và trước khi khôi phục/xoá dữ liệu.</li>' +
+   '<li><b>Khôi phục</b>: chọn file .json → Khôi phục. <b>Toàn bộ task, danh mục, mẫu việc con hiện tại bị ghi đè.</b> Người dùng và cài đặt không bị thay đổi.</li></ol>'],
+  ['⚙ Ứng dụng & Google Calendar', ['Owner'],
+   '<ul><li><b>Màu chủ đạo</b>: đổi màu giao diện cho mọi người.</li>' +
+   '<li><b>Link ứng dụng</b>: link /exec dùng trong email mời và email báo cáo. Chỉ đổi khi bạn triển khai bản mới với link khác.</li>' +
+   '<li><b>Múi giờ</b>: dùng để tính "hôm nay", giờ gửi báo cáo (mặc định Asia/Ho_Chi_Minh).</li>' +
+   '<li><b>Tự động lưu trữ</b>: bật để mỗi ngày 02:00 tự lưu trữ task đã xong/huỷ quá số ngày đặt.</li></ul>' +
+   '<p><b>Đồng bộ Google Calendar 2 chiều:</b></p><ol><li>Bật công tắc → app tạo lịch riêng <b>"Myself task"</b> trong Google Calendar của Owner.</li>' +
+   '<li>Bấm <b>Đồng bộ ngay</b> lần đầu; sau đó app tự chạy 15 phút/lần.</li>' +
+   '<li>App → Lịch: task có ngày mà người làm là Owner (hoặc chưa gán) thành sự kiện; task xong có dấu ✔.</li>' +
+   '<li>Lịch → App: tạo sự kiện trong lịch "Myself task" → thành task mới; đổi tên/giờ → task cập nhật; xoá sự kiện → task chuyển "Huỷ".</li></ol>' +
+   '<p class="note">Bên nào sửa sau cùng thì thắng. Sự kiện lặp lại (chuỗi) trên lịch bị bỏ qua — muốn lặp, đặt "Lặp lại" trong task. Tắt đồng bộ không xoá lịch đã tạo.</p>'],
+  ['📜 Nhật ký', ['Owner', 'Manager'],
+   '<p>Ghi lại 300 thao tác gần nhất: ai làm, lúc nào, làm gì (tạo/sửa/xoá task, đổi cài đặt, đăng nhập, đồng bộ lịch…). Dùng để tra lại khi có thay đổi bất thường.</p>'],
+  ['⚠ Vùng nguy hiểm', ['Owner'],
+   '<ul><li><b>Xoá task lưu trữ</b>: xoá vĩnh viễn mọi task đang lưu trữ.</li><li><b>Xoá toàn bộ task</b>: xoá hết task, giữ danh mục, người dùng, cài đặt.</li></ul>' +
+   '<p class="note bad">Không hoàn tác được. Hãy tải file sao lưu trước.</p>'],
+  ['🙍 Trang Cá nhân (mọi người)', ['Owner', 'Manager', 'Editor', 'Member'],
+   '<ul><li><b>Tên hiển thị</b>: tên hiện trên task và danh sách.</li><li><b>Email nhận thông báo</b>: để trống thì dùng email đăng nhập.</li>' +
+   '<li><b>Zalo</b>: bấm <b>Liên kết Zalo</b> → mở bot → nhắn đúng mã MT-xxxxxx cho bot → chờ báo "Đã liên kết" → <b>Gửi thử</b>.</li>' +
+   '<li><b>Telegram Chat ID</b>: xem mục kết nối Telegram; bấm <b>Gửi thử</b> để kiểm tra.</li>' +
+   '<li><b>Nhận báo cáo tự động</b>: bỏ chọn loại báo cáo nào bạn không muốn nhận (áp dụng cho mọi kênh).</li>' +
+   '<li><b>Đăng xuất</b>: có ở trang Cá nhân với người đăng nhập bằng mã email.</li></ul>'],
+  ['❓ Câu hỏi thường gặp', ['Owner', 'Manager', 'Editor', 'Member'],
+   '<ul><li><b>Dòng "This application was created by a Google Apps Script user"</b>: do Google tự thêm, bấm ✕ để ẩn tạm.</li>' +
+   '<li><b>Đã sửa mà không thấy thay đổi giao diện</b>: tải lại trang (F5). Nút ⟳ trong app chỉ tải lại dữ liệu.</li>' +
+   '<li><b>Không nhận được mã đăng nhập</b>: xem mục Spam; kiểm tra email đã có trong danh sách người dùng; đợi 60 giây rồi gửi lại.</li>' +
+   '<li><b>Google hỏi cấp quyền</b> (chỉ Owner): khi app thêm chức năng mới, bấm Review permissions → Allow.</li></ul>']
+];
+function guideHtml() {
+  var list = GUIDE.filter(function (g) { return g[1].indexOf(D.me.role) >= 0; });
+  return '<div class="card"><b>Hướng dẫn sử dụng phần Cài đặt</b><div class="note" style="margin-top:4px">Chỉ hiện các mục phù hợp với vai trò của bạn (<b>' + esc(D.me.role) + '</b>). Bấm vào từng mục để mở.</div></div>' +
+    list.map(function (g, i) { return '<details class="card guide"' + (i === 0 ? ' open' : '') + '><summary><b>' + g[0] + '</b></summary><div class="gbody">' + g[2] + '</div></details>'; }).join('');
+}
+function afterSettings() {
+  var t = S.setTab;
+  if (t === 'notify') loadTriggers();
+  if (t === 'app') call('apiGcalInfo').then(function (i) { var el = $('#gcInfo'); if (el) el.textContent = (i.calendar ? 'Lịch: ' + i.calendar + '. ' : 'Chưa tạo lịch. ') + (i.lastSync ? 'Lần đồng bộ gần nhất: ' + i.lastSync : ''); }).catch(function () {});
+  if (t === 'users') loadUsers();
+  if (t === 'log') call('apiGetAuditLog', 300).then(function (a) { var el = $('#logList'); if (el) el.innerHTML = '<table class="tbl">' + a.map(function (x) { return '<tr><td style="white-space:nowrap">' + esc(x.ts) + '</td><td>' + esc(x.user) + '</td><td>' + esc(ACT[x.action] || x.action) + '<pre class="log">' + esc(x.details) + '</pre></td></tr>'; }).join('') + '</table>'; }).catch(err);
+}
+function loadTriggers() {
+  call('apiTriggerStatus').then(function (a) { var el = $('#trg'); if (el) el.innerHTML = a.map(function (x) { return '<div>' + (x.installed ? '<span class="ok">● Đã cài</span>' : '<span>○ Chưa cài</span>') + ' — ' + esc(x.label) + (x.wanted !== x.installed ? ' <span class="bad">(lệch cấu hình — bấm Đồng bộ lại)</span>' : '') + '</div>'; }).join(''); }).catch(err);
+}
+function gcSync() {
+  toast('Đang đồng bộ 2 chiều…', 8000);
+  call('apiSyncGoogleCalendarNow').then(function (r) {
+    toast('Đồng bộ xong: đẩy mới ' + r.pushedNew + ', cập nhật lên lịch ' + r.updatedToGcal + ', cập nhật từ lịch ' + r.updatedFromGcal + ', task mới từ lịch ' + r.pulledNew + ', huỷ do xoá trên lịch ' + r.cancelledFromGcal, 8000);
+    return reload();
+  }).catch(err);
+}
+function zaloDiag() {
+  var el = $('#zlDiag'); el.textContent = 'Đang kiểm tra…';
+  call('apiZaloDiagnose').then(function (r) {
+    var me = r.getMe || {}, wh = r.getWebhookInfo || {}, res = me.result || {};
+    var lines = [];
+    lines.push(me.ok ? '✓ Token hợp lệ. Bot: ' + (res.account_name || res.display_name || res.name || '') + (res.id ? ' (id ' + res.id + ')' : '') : '✗ Token không hợp lệ hoặc lỗi: ' + JSON.stringify(me).slice(0, 200));
+    var url = wh.result && (wh.result.url || wh.result.webhook_url);
+    if (wh.ok && url) lines.push('⚠ Bot đang bật webhook (' + url + '). Khi webhook bật, nút "Liên kết Zalo" không đọc được tin nhắn. <button class="btn s d" onclick="zaloDelWh()">Tắt webhook</button>');
+    else if (wh.ok) lines.push('✓ Webhook đang tắt — "Liên kết Zalo" dùng được.');
+    else lines.push('? Không đọc được trạng thái webhook: ' + JSON.stringify(wh).slice(0, 200));
+    lines.push('<details><summary>Phản hồi gốc</summary><pre class="log">' + esc(JSON.stringify(r, null, 1)) + '</pre></details>');
+    el.innerHTML = lines.join('<br>');
+  }).catch(function (e) { el.textContent = 'Lỗi: ' + (e.message || e); });
+}
+function zaloDelWh() { if (!confirm('Tắt webhook của bot Zalo này?')) return; call('apiZaloDeleteWebhook').then(function (r) { toast('Kết quả: ' + JSON.stringify(r).slice(0, 120), 6000); zaloDiag(); }).catch(err); }
+/* Liên kết Zalo bằng mã riêng: lấy mã → nhắn mã cho bot → máy chủ khớp mã và gán đúng người */
+function zaloLink() {
+  $('#zlBox').innerHTML = '<div class="note" style="margin-top:6px">Đang lấy mã…</div>';
+  call('apiZaloLinkCode').then(function (r) {
+    $('#zlBox').innerHTML = '<div class="card" style="margin-top:8px;padding:10px">' +
+      '<div><b>1.</b> ' + (r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener"><b>Mở bot Zalo ↗</b></a>' : 'Mở bot Zalo của Myself task (xin link từ người quản lý)') + '</div>' +
+      '<div style="margin-top:6px"><b>2.</b> Nhắn đúng mã này cho bot: <b id="zlCode" style="font-size:20px;letter-spacing:2px">' + esc(r.code) + '</b> <button class="btn s" onclick="copyZl()">Chép mã</button></div>' +
+      '<div class="note" style="margin-top:6px">Mã hiệu lực ' + r.minutes + ' phút. <span id="zlWait">⏳ Đang chờ tin nhắn chứa mã…</span></div>' +
+      '<button class="btn s" style="margin-top:6px" onclick="zaloCheck()">Kiểm tra lại</button></div>';
+    zaloCheck();
+  }).catch(function (e) { $('#zlBox').innerHTML = ''; err(e); });
+}
+function copyZl() { var t = $('#zlCode').textContent; try { navigator.clipboard.writeText(t).then(function () { toast('Đã chép ' + t); }, function () { toast('Hãy tự chép mã: ' + t); }); } catch (e) { toast('Hãy tự chép mã: ' + t); } }
+function zaloCheck() {
+  if ($('#zlWait')) $('#zlWait').textContent = '⏳ Đang chờ tin nhắn chứa mã (tối đa ~45 giây)…';
+  call('apiFetchZaloChatId').then(function (id) {
+    D.me.zaloChatId = id; if ($('#pZl')) $('#pZl').value = id;
+    if ($('#zlState')) { $('#zlState').textContent = '✔ Đã liên kết'; $('#zlState').className = 'ok'; }
+    $('#zlBox').innerHTML = '<div class="ok" style="margin-top:6px">✔ Đã liên kết Zalo. Bot đã nhắn xác nhận cho bạn.</div>';
+    toast('Đã liên kết Zalo.');
+  }).catch(function (e) { if ($('#zlWait')) $('#zlWait').textContent = String(e && e.message || e); });
+}
+
+function saveZlLink() { call('apiUpdateSetting', 'zalo_bot_link', $('#zlLink').value.trim()).then(function (s) { D.settings = s; toast('Đã lưu link bot.'); }).catch(err); }
+function saveTok(fn, id) { var v = $('#' + id).value.trim(); if (!v) return toast('Nhập token.'); call(fn, v).then(function (s) { D.settings = s; render(); toast('Đã lưu token.'); }).catch(err); }
+function loadUsers() {
+  call('apiGetUsers').then(function (list) {
+    var el = $('#ulist'); if (!el) return; var owner = D.me.role === 'Owner';
+    el.innerHTML = '<div class="note" style="margin-bottom:6px"><b>Member</b>: chỉ xem task của mình, được đổi trạng thái/tick việc con · <b>Editor</b>: tạo và sửa task của mình · <b>Manager</b>: xem/sửa/xoá mọi task, quản lý người dùng</div><table class="tbl"><tr><th>Email</th><th>Tên</th><th>Vai trò</th><th>Thêm lúc</th><th></th></tr>' + list.map(function (u) {
+      var canTouch = !u.isOwner && (owner || u.role !== 'Manager');
+      var opts = (owner ? ['Manager', 'Editor', 'Member'] : ['Editor', 'Member']);
+      return '<tr><td>' + esc(u.email) + '</td><td>' + esc(u.name) + '</td><td>' + (!canTouch ? esc(u.role) : '<select class="inp" onchange="userRole(\'' + esc(u.email) + '\',this.value)">' + opts.map(function (r) { return '<option' + (u.role === r ? ' selected' : '') + '>' + r + '</option>'; }).join('') + '</select>') + '</td><td>' + esc(u.addedAt) + '</td><td>' +
+        (!canTouch ? '' : '<button class="btn s" onclick="call(\'apiResendInvite\',\'' + esc(u.email) + '\').then(function(){toast(\'Đã gửi lời mời.\')}).catch(err)">Gửi email mời</button> ' + (owner ? '<button class="btn s" onclick="transferOwn(\'' + esc(u.email) + '\')">Chuyển Owner</button> ' : '') + '<button class="btn s d" onclick="delUser(\'' + esc(u.email) + '\')">Xoá</button>') + '</td></tr>';
+    }).join('') + '</table>';
+  }).catch(err);
+}
+function refreshUsers(list) { D.users = list.map(function (x) { return { email: x.email, name: x.name, role: x.role, avatar: x.avatar, isOwner: x.isOwner }; }); loadUsers(); }
+function addUser() { call('apiAddUser', { email: $('#uMail').value, name: $('#uName').value, role: $('#uRole').value, sendInvite: $('#uInv').checked }).then(function (l) { refreshUsers(l); $('#uMail').value = ''; $('#uName').value = ''; toast('Đã thêm.'); }).catch(err); }
+function delUser(e) { if (!confirm('Xoá ' + e + ' khỏi danh sách?')) return; call('apiRemoveUser', e).then(refreshUsers).catch(err); }
+function userRole(e, r) { call('apiUpdateUserRole', e, r).then(function (l) { refreshUsers(l); toast('Đã đổi vai trò.'); }).catch(err); }
+function transferOwn(e) { if (!confirm('Chuyển quyền Owner cho ' + e + '? Bạn sẽ thành Admin.')) return; call('apiTransferOwnership', e).then(function () { return reload(); }).then(function () { toast('Đã chuyển quyền.'); }).catch(err); }
+function saveTpl(id) {
+  var n = $('#tn_' + id).value.trim(), items = $('#ti_' + id).value.split('\n').map(function (x) { return x.trim(); }).filter(String);
+  call('apiSaveSubtaskTemplate', { id: id === 'new' ? '' : id, name: n, items: items }).then(function (r) { D.templates = r; render(); toast('Đã lưu mẫu.'); }).catch(err);
+}
+function delTpl(id) { if (!confirm('Xoá mẫu này?')) return; call('apiDeleteSubtaskTemplate', id).then(function (r) { D.templates = r; render(); }).catch(err); }
+function catAdd() { call('apiAddCategory', { name: $('#ncN').value, color: $('#ncC').value, type: $('#ncT').value }).then(function (c) { D.categories = c; render(); toast('Đã thêm danh mục.'); }).catch(err); }
+function catMeta(i, p) { call('apiUpdateCategoryMeta', D.categories[i].name, p).then(function (c) { D.categories = c; render(); }).catch(err); }
+function catRename(i, v) { var old = D.categories[i].name; if (!v.trim() || v === old) return; call('apiRenameCategory', old, v).then(function (c) { D.categories = c; D.tasks.forEach(function (t) { if (t.category === old) t.category = v.trim(); }); render(); toast('Đã đổi tên.'); }).catch(err); }
+function catDel(i) { var n = D.categories[i].name; if (!confirm('Xoá danh mục "' + n + '"? Các task đang dùng sẽ để trống danh mục.')) return; call('apiRemoveCategory', n).then(function (c) { D.categories = c; D.tasks.forEach(function (t) { if (t.category === n) t.category = ''; }); render(); }).catch(err); }
+function saveKw() { var o = {}; $$('.kw').forEach(function (i) { o[i.getAttribute('data-p')] = i.value.split(',').map(function (x) { return x.trim(); }).filter(String); }); setS('smart_keywords', JSON.stringify(o)); }
+function testRep(type, ch) { toast('Đang gửi…'); call('apiTestReport', type, ch).then(function (r) { toast(r === 'ok' ? 'Đã gửi.' : r, 6000); }).catch(err); }
+function preflight() { call('apiPreflightCheck').then(function (a) { $('#pre').innerHTML = a.map(function (x) { return '<div><span class="' + (x.ok ? 'ok' : 'bad') + '">' + (x.ok ? '✓' : '✗') + '</span> ' + esc(x.item) + ': ' + esc(x.msg) + '</div>'; }).join(''); }).catch(err); }
+function exportBk() {
+  call('apiExportBackupJson').then(function (j) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([j], { type: 'application/json' }));
+    a.download = 'myself-task-backup-' + today() + '.json'; document.body.appendChild(a); a.click(); a.remove(); toast('Đã tải file sao lưu.');
+  }).catch(err);
+}
+function restoreBk() {
+  var f = $('#bkFile').files[0]; if (!f) return toast('Chọn file .json');
+  if (!confirm('Khôi phục sẽ ghi đè toàn bộ task hiện tại. Tiếp tục?')) return;
+  var r = new FileReader(); r.onload = function () { call('apiRestoreBackupJson', r.result).then(function (n) { toast('Đã khôi phục ' + n + ' task.'); return reload(); }).catch(err); }; r.readAsText(f);
+}
+function danger(fn, msg) { if (!confirm(msg)) return; call(fn).then(function (r) { toast('Xong' + (typeof r === 'number' ? ': ' + r + ' task' : '') + '.'); return reload(); }).catch(err); }
+
+/* ======================= PHÍM TẮT ======================= */
+document.addEventListener('keydown', function (e) {
+  if ((e.ctrlKey || e.metaKey) && (e.key === 'n' || e.key === 'N')) { e.preventDefault(); openTask(); }
+  if (e.key === 'Escape' && $('#modalRoot').innerHTML) closeModal();
+});
+reload();
+</script>
+<script>
+if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+</script>
+</body>
+</html>
